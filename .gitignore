@@ -1,0 +1,12 @@
+node_modules/*
+node_modules/**/*
+.env
+ims.vbs
+launch.bat
+main.js
+*.lnk
+Assets/*
+dist/*
+*.csv
+*.xlsx
+scripts/qr_codes/*

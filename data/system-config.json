@@ -1,0 +1,14 @@
+{
+  "system": {
+    "datasetCollectionEnabled": false,
+    "datasetLimit": 1500,
+    "cameraHealthIntervalMs": 15000,
+    "installedModels": [],
+    "visionService": {
+      "endpoint": "",
+      "timeoutMs": 2500
+    }
+  },
+  "cameras": [],
+  "gates": []
+}

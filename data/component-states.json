@@ -1,0 +1,40 @@
+[
+  {
+    "_id": "e29a8f9f-20ae-43b3-8ba0-911c2f7ea6cd",
+    "createdAt": "2026-08-02T10:55:06.060Z",
+    "updatedAt": "2026-08-02T10:57:35.352Z",
+    "componentId": "license-plate-recognition",
+    "enabled": false,
+    "config": {
+      "language": "en"
+    }
+  },
+  {
+    "_id": "5be4d8ba-740e-4a3c-881e-4059fd25ca63",
+    "createdAt": "2026-08-02T10:55:06.077Z",
+    "updatedAt": "2026-08-02T10:57:35.369Z",
+    "componentId": "troop-civilian-classification",
+    "enabled": false,
+    "config": {}
+  },
+  {
+    "_id": "efce81f2-fdf6-4859-8d2f-12051c0a3bf9",
+    "createdAt": "2026-08-02T10:55:06.092Z",
+    "updatedAt": "2026-08-02T10:57:35.379Z",
+    "componentId": "vehicle-detection",
+    "enabled": true,
+    "config": {
+      "confidenceThreshold": 0.45
+    }
+  },
+  {
+    "_id": "1a8d93dd-3b4e-424a-bd79-44e8c5279be0",
+    "createdAt": "2026-08-02T10:55:06.106Z",
+    "updatedAt": "2026-08-02T10:57:35.390Z",
+    "componentId": "vehicle-tracking",
+    "enabled": true,
+    "config": {
+      "maxLostFrames": 24
+    }
+  }
+]

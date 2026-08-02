@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - <%= appName %></title>
+    <link rel="stylesheet" href="/public/css/admin-shell.css">
+</head>
+<body>
+<main class="auth-wrap">
+    <section class="card">
+        <h1><%= appName %></h1>
+        <p>Administration Login</p>
+        <% if (errorMessage) { %>
+            <p class="error"><%= errorMessage %></p>
+        <% } %>
+        <form method="post" action="/login" class="stack">
+            <label for="username">Username</label>
+            <input id="username" name="username" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required>
+            <button type="submit">Sign in</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

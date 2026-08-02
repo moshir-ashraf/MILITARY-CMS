@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - <%= appName %></title>
+    <link rel="stylesheet" href="/public/css/admin-shell.css">
+</head>
+<body>
+<header class="topbar">
+    <h1><%= appName %></h1>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/cameras">Cameras</a>
+        <a href="/gates">Gates</a>
+        <a href="/components">Components</a>
+        <a href="/dataset">Dataset</a>
+    </nav>
+    <form method="post" action="/logout"><button type="submit">Logout</button></form>
+</header>
+<main class="page">
+    <section class="card-grid">
+        <article class="card"><h3>Cameras Online</h3><p><%= camerasOnline %></p></article>
+        <article class="card"><h3>Vehicles Inside</h3><p><%= stats.vehiclesInside %></p></article>
+        <article class="card"><h3>Entries Today</h3><p><%= stats.vehicleEntriesToday %></p></article>
+        <article class="card"><h3>Exits Today</h3><p><%= stats.vehicleExitsToday %></p></article>
+    </section>
+    <section class="card">
+        <h2>Component Status</h2>
+        <table>
+            <thead><tr><th>Name</th><th>Version</th><th>Health</th><th>Enabled</th></tr></thead>
+            <tbody>
+            <% components.forEach((item) => { %>
+                <tr>
+                    <td><%= item.name %></td>
+                    <td><%= item.version %></td>
+                    <td><%= item.health %></td>
+                    <td><%= item.enabled ? 'Yes' : 'No' %></td>
+                </tr>
+            <% }) %>
+            </tbody>
+        </table>
+    </section>
+    <section class="card">
+        <h2>Recent Alerts</h2>
+        <ul>
+            <% recentAlerts.forEach((alert) => { %>
+                <li><%= alert.type %> - <%= alert.createdAt %></li>
+            <% }) %>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

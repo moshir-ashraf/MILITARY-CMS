@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gates - <%= appName %></title>
+    <link rel="stylesheet" href="/public/css/admin-shell.css">
+</head>
+<body data-page="gates">
+<header class="topbar">
+    <h1><%= appName %></h1>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/cameras">Cameras</a>
+        <a href="/gates">Gates</a>
+        <a href="/components">Components</a>
+        <a href="/dataset">Dataset</a>
+    </nav>
+</header>
+<main class="page">
+    <section class="card">
+        <h2>Add Gate</h2>
+        <form id="gate-form" class="stack">
+            <input name="name" placeholder="Gate Name" required>
+            <select name="direction">
+                <option value="entry">Entry</option>
+                <option value="exit">Exit</option>
+            </select>
+            <button type="submit">Add</button>
+        </form>
+    </section>
+    <section class="card">
+        <h2>Configured Gates</h2>
+        <table>
+            <thead><tr><th>Name</th><th>Direction</th><th>Action</th></tr></thead>
+            <tbody id="gate-rows"></tbody>
+        </table>
+    </section>
+</main>
+<script src="/public/js/admin-shell.js"></script>
+</body>
+</html>

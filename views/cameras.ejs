@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cameras - <%= appName %></title>
+    <link rel="stylesheet" href="/public/css/admin-shell.css">
+</head>
+<body data-page="cameras">
+<header class="topbar">
+    <h1><%= appName %></h1>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/cameras">Cameras</a>
+        <a href="/gates">Gates</a>
+        <a href="/components">Components</a>
+        <a href="/dataset">Dataset</a>
+    </nav>
+</header>
+<main class="page">
+    <section class="card">
+        <h2>Add Camera</h2>
+        <form id="camera-form" class="stack">
+            <input name="name" placeholder="Camera Name" required>
+            <input name="rtspUrl" placeholder="RTSP URL" required>
+            <input name="gateId" placeholder="Gate ID">
+            <input name="description" placeholder="Description">
+            <label><input type="checkbox" name="enabled" checked> Enabled</label>
+            <button type="submit">Add</button>
+        </form>
+    </section>
+    <section class="card">
+        <h2>Configured Cameras</h2>
+        <table>
+            <thead><tr><th>Name</th><th>RTSP</th><th>Gate</th><th>Health</th><th>Action</th></tr></thead>
+            <tbody id="camera-rows"></tbody>
+        </table>
+    </section>
+</main>
+<script src="/public/js/admin-shell.js"></script>
+</body>
+</html>

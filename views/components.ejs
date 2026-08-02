@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Components - <%= appName %></title>
+    <link rel="stylesheet" href="/public/css/admin-shell.css">
+</head>
+<body data-page="components">
+<header class="topbar">
+    <h1><%= appName %></h1>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/cameras">Cameras</a>
+        <a href="/gates">Gates</a>
+        <a href="/components">Components</a>
+        <a href="/dataset">Dataset</a>
+    </nav>
+</header>
+<main class="page">
+    <section class="card">
+        <h2>Component Manager</h2>
+        <table>
+            <thead><tr><th>Name</th><th>Version</th><th>Health</th><th>Enabled</th><th>Actions</th></tr></thead>
+            <tbody id="component-rows"></tbody>
+        </table>
+    </section>
+</main>
+<script src="/public/js/admin-shell.js"></script>
+</body>
+</html>

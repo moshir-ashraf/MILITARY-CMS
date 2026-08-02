@@ -1,0 +1,98 @@
+const path = require('path');
+const EventBus = require('../services/eventBus');
+const LoggingService = require('../services/loggingService');
+const ConfigurationService = require('../services/configurationService');
+const StorageService = require('../services/storageService');
+const ComponentManager = require('../services/componentManager');
+const CameraManager = require('../services/cameraManager');
+const GateManager = require('../services/gateManager');
+const VisionServiceClient = require('../services/visionServiceClient');
+const AlertManager = require('../services/alertManager');
+const AnalyticsService = require('../services/analyticsService');
+const DatasetCollectionService = require('../services/datasetCollectionService');
+
+async function bootstrap({ rootPath }) {
+    const eventBus = new EventBus();
+    const logger = new LoggingService({
+        logFilePath: path.join(rootPath, 'data', 'logs', 'application.log')
+    });
+    const config = new ConfigurationService({
+        configFilePath: path.join(rootPath, 'data', 'system-config.json')
+    });
+    await config.initialize();
+
+    const storage = new StorageService({
+        rootPath: path.join(rootPath, 'data')
+    });
+    await storage.initialize();
+
+    const componentManager = new ComponentManager({
+        eventBus,
+        logger,
+        storage,
+        config,
+        componentsPath: path.join(rootPath, 'components')
+    });
+
+    const cameraManager = new CameraManager({
+        eventBus,
+        logger,
+        config
+    });
+
+    const gateManager = new GateManager({
+        eventBus,
+        logger,
+        config
+    });
+
+    const visionServiceClient = new VisionServiceClient({
+        eventBus,
+        logger,
+        config
+    });
+
+    const alertManager = new AlertManager({
+        eventBus,
+        logger,
+        storage
+    });
+
+    const analyticsService = new AnalyticsService({
+        eventBus,
+        logger,
+        storage
+    });
+
+    const datasetCollectionService = new DatasetCollectionService({
+        eventBus,
+        logger,
+        storage,
+        config,
+        datasetRootPath: path.join(rootPath, 'data', 'dataset')
+    });
+
+    await componentManager.initialize();
+    await cameraManager.initialize();
+    await gateManager.initialize();
+    await visionServiceClient.initialize();
+    await alertManager.initialize();
+    await analyticsService.initialize();
+    await datasetCollectionService.initialize();
+
+    return {
+        eventBus,
+        logger,
+        config,
+        storage,
+        componentManager,
+        cameraManager,
+        gateManager,
+        visionServiceClient,
+        alertManager,
+        analyticsService,
+        datasetCollectionService
+    };
+}
+
+module.exports = { bootstrap };

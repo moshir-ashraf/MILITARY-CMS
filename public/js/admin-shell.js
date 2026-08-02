@@ -1,0 +1,186 @@
+(function () {
+    async function request(url, options) {
+        const response = await fetch(url, {
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            ...(options || {})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || 'Request failed');
+        }
+        return data;
+    }
+
+    function on(pageName, handler) {
+        if (document.body.dataset.page === pageName) {
+            handler();
+        }
+    }
+
+    on('cameras', () => {
+        const form = document.getElementById('camera-form');
+        const rows = document.getElementById('camera-rows');
+
+        async function load() {
+            const data = await request('/api/cameras');
+            rows.innerHTML = data.items.map((item) => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.rtspUrl}</td>
+                    <td>${item.gateId || '-'}</td>
+                    <td>${item.health}</td>
+                    <td><button data-id="${item.id}" class="delete-camera">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            await request('/api/cameras', {
+                method: 'POST',
+                body: JSON.stringify({
+                    name: form.name.value.trim(),
+                    rtspUrl: form.rtspUrl.value.trim(),
+                    gateId: form.gateId.value.trim(),
+                    description: form.description.value.trim(),
+                    enabled: form.enabled.checked
+                })
+            });
+            form.reset();
+            await load();
+        });
+
+        rows.addEventListener('click', async (event) => {
+            const button = event.target.closest('.delete-camera');
+            if (!button) {
+                return;
+            }
+            await request(`/api/cameras/${encodeURIComponent(button.dataset.id)}`, { method: 'DELETE' });
+            await load();
+        });
+
+        load().catch(console.error);
+    });
+
+    on('gates', () => {
+        const form = document.getElementById('gate-form');
+        const rows = document.getElementById('gate-rows');
+
+        async function load() {
+            const data = await request('/api/gates');
+            rows.innerHTML = data.items.map((item) => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.direction}</td>
+                    <td><button data-id="${item.id}" class="delete-gate">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            await request('/api/gates', {
+                method: 'POST',
+                body: JSON.stringify({
+                    name: form.name.value.trim(),
+                    direction: form.direction.value
+                })
+            });
+            form.reset();
+            await load();
+        });
+
+        rows.addEventListener('click', async (event) => {
+            const button = event.target.closest('.delete-gate');
+            if (!button) {
+                return;
+            }
+            await request(`/api/gates/${encodeURIComponent(button.dataset.id)}`, { method: 'DELETE' });
+            await load();
+        });
+
+        load().catch(console.error);
+    });
+
+    on('components', () => {
+        const rows = document.getElementById('component-rows');
+
+        async function load() {
+            const data = await request('/api/components');
+            rows.innerHTML = data.items.map((item) => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.version}</td>
+                    <td>${item.health}</td>
+                    <td>${item.enabled ? 'Yes' : 'No'}</td>
+                    <td>
+                        <button class="toggle-component" data-id="${item.id}" data-enabled="${item.enabled ? '1' : '0'}">${item.enabled ? 'Disable' : 'Enable'}</button>
+                        <button class="reload-component" data-id="${item.id}">Reload</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        rows.addEventListener('click', async (event) => {
+            const toggle = event.target.closest('.toggle-component');
+            if (toggle) {
+                await request(`/api/components/${encodeURIComponent(toggle.dataset.id)}/toggle`, {
+                    method: 'POST',
+                    body: JSON.stringify({ enabled: toggle.dataset.enabled !== '1' })
+                });
+                await load();
+                return;
+            }
+            const reload = event.target.closest('.reload-component');
+            if (reload) {
+                await request(`/api/components/${encodeURIComponent(reload.dataset.id)}/reload`, {
+                    method: 'POST',
+                    body: JSON.stringify({})
+                });
+                await load();
+            }
+        });
+
+        load().catch(console.error);
+    });
+
+    on('dataset', () => {
+        const rows = document.getElementById('dataset-rows');
+        const settingsForm = document.getElementById('dataset-settings-form');
+
+        async function load() {
+            const data = await request('/api/dataset');
+            rows.innerHTML = data.items.map((item) => `
+                <tr>
+                    <td>${item.fileName}</td>
+                    <td>${item.trackId}</td>
+                    <td>${item.timestamp}</td>
+                    <td>${item.label || ''}</td>
+                    <td><button data-id="${item._id}" class="delete-dataset">Delete</button></td>
+                </tr>
+            `).join('');
+        }
+
+        settingsForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            await request('/api/dataset/settings', {
+                method: 'POST',
+                body: JSON.stringify({
+                    datasetCollectionEnabled: settingsForm.datasetCollectionEnabled.checked,
+                    datasetLimit: Number(settingsForm.datasetLimit.value)
+                })
+            });
+        });
+
+        rows.addEventListener('click', async (event) => {
+            const button = event.target.closest('.delete-dataset');
+            if (!button) {
+                return;
+            }
+            await request(`/api/dataset/${encodeURIComponent(button.dataset.id)}`, { method: 'DELETE' });
+            await load();
+        });
+
+        load().catch(console.error);
+    });
+})();
