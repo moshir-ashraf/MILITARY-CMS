@@ -42,6 +42,8 @@
     "addTitle": "إضافة كاميرا",
     "namePlaceholder": "اسم الكاميرا",
     "rtspPlaceholder": "رابط RTSP",
+    "adapterRtsp": "RTSP (FFmpeg)",
+    "adapterSimulated": "محاكاة (بديل)",
     "gatePlaceholder": "معرف البوابة",
     "descriptionPlaceholder": "الوصف",
     "configuredTitle": "الكاميرات المهيأة"

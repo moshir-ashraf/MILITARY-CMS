@@ -30,6 +30,7 @@ class CameraManager {
     list() {
         return this.config.getCameras().map((camera) => ({
             ...camera,
+            adapter: camera.adapter === 'simulated' ? 'simulated' : 'rtsp',
             health: this.health.get(camera.id) || 'Unknown',
             streamState: this.streamState.get(camera.id) || 'Stopped'
         }));
@@ -37,13 +38,15 @@ class CameraManager {
 
     async create(payload) {
         const cameras = this.config.getCameras();
+        const adapter = String(payload.adapter || 'rtsp').trim().toLowerCase();
         const record = {
             id: String(Date.now()),
             name: String(payload.name || '').trim(),
             rtspUrl: String(payload.rtspUrl || '').trim(),
             gateId: String(payload.gateId || '').trim(),
             enabled: payload.enabled !== false,
-            description: String(payload.description || '').trim()
+            description: String(payload.description || '').trim(),
+            adapter: adapter === 'simulated' ? 'simulated' : 'rtsp'
         };
         mapObject(record, payload, record);
         cameras.push(record);
@@ -59,9 +62,11 @@ class CameraManager {
         if (index === -1) {
             return null;
         }
+        const nextAdapter = patch && patch.adapter ? String(patch.adapter).trim().toLowerCase() : cameras[index].adapter;
         cameras[index] = {
             ...cameras[index],
-            ...patch
+            ...patch,
+            adapter: nextAdapter === 'simulated' ? 'simulated' : 'rtsp'
         };
         mapObject(cameras[index], patch, cameras[index]);
         await this.config.setCameras(cameras);

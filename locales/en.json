@@ -42,6 +42,8 @@
     "addTitle": "Add Camera",
     "namePlaceholder": "Camera Name",
     "rtspPlaceholder": "RTSP URL",
+    "adapterRtsp": "RTSP (FFmpeg)",
+    "adapterSimulated": "Simulated (Fallback)",
     "gatePlaceholder": "Gate ID",
     "descriptionPlaceholder": "Description",
     "configuredTitle": "Configured Cameras"

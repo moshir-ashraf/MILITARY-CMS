@@ -21,9 +21,11 @@ function createApiRoutes() {
     router.delete('/gates/:id', apiController.deleteGate);
 
     router.get('/components', apiController.listComponents);
+    router.get('/components/models/catalog', apiController.listComponentModelCatalog);
     router.post('/components/:id/toggle', apiController.toggleComponent);
     router.post('/components/:id/reload', apiController.reloadComponent);
     router.post('/components/:id/configure', apiController.configureComponent);
+    router.post('/components/:id/install', apiController.installComponentModels);
 
     router.get('/dataset', apiController.listDataset);
     router.delete('/dataset/:id', apiController.deleteDataset);

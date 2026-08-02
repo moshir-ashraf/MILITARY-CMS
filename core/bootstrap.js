@@ -11,6 +11,7 @@ const AlertManager = require('../services/alertManager');
 const AnalyticsService = require('../services/analyticsService');
 const DatasetCollectionService = require('../services/datasetCollectionService');
 const StreamIngestionService = require('../services/streamIngestionService');
+const RtspAdapterService = require('../services/rtspAdapterService');
 const DetectionPipelineService = require('../services/detectionPipelineService');
 
 async function bootstrap({ rootPath }) {
@@ -79,6 +80,11 @@ async function bootstrap({ rootPath }) {
         cameraManager,
         config
     });
+    const rtspAdapterService = new RtspAdapterService({
+        eventBus,
+        logger,
+        cameraManager
+    });
     const detectionPipelineService = new DetectionPipelineService({
         eventBus,
         logger,
@@ -93,6 +99,9 @@ async function bootstrap({ rootPath }) {
     await alertManager.initialize();
     await analyticsService.initialize();
     await datasetCollectionService.initialize();
+    // Initialize RTSP adapter (preferred real ingestion)
+    await rtspAdapterService.initialize();
+    // Keep fallback simulated stream ingestion for offline/testing scenarios
     await streamIngestionService.initialize();
     await detectionPipelineService.initialize();
 
@@ -109,6 +118,7 @@ async function bootstrap({ rootPath }) {
         analyticsService,
         datasetCollectionService,
         streamIngestionService,
+        rtspAdapterService,
         detectionPipelineService
     };
 }

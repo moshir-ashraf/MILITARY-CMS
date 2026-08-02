@@ -7,7 +7,8 @@ module.exports = function vehicleReIdComponent() {
         defaultConfig: {
             similarityThreshold: 0.7
         },
-        requiredModels: ['vehicle-reid-v1'],
+        requiredModels: ['osnet-ain-x1-0'],
+        supportedModels: ['osnet-ain-x1-0'],
         createRuntime() {
             return {
                 async start() {},

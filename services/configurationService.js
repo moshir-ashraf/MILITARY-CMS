@@ -8,6 +8,7 @@ const DEFAULT_CONFIG = {
         cameraHealthIntervalMs: 15000,
         streamFrameIntervalMs: 1200,
         installedModels: [],
+        autoInstallModels: false,
         visionService: {
             endpoint: '',
             timeoutMs: 2500

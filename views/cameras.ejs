@@ -33,6 +33,10 @@
         <form id="camera-form" class="stack">
             <input name="name" placeholder="<%= t('cameras.namePlaceholder') %>" required>
             <input name="rtspUrl" placeholder="<%= t('cameras.rtspPlaceholder') %>" required>
+            <select name="adapter">
+                <option value="rtsp"><%= t('cameras.adapterRtsp') %></option>
+                <option value="simulated"><%= t('cameras.adapterSimulated') %></option>
+            </select>
             <input name="gateId" placeholder="<%= t('cameras.gatePlaceholder') %>">
             <input name="description" placeholder="<%= t('cameras.descriptionPlaceholder') %>">
             <label><input type="checkbox" name="enabled" checked> <%= t('common.enabled') %></label>
@@ -42,7 +46,7 @@
     <section class="card">
         <h2><%= t('cameras.configuredTitle') %></h2>
         <table>
-            <thead><tr><th>Name</th><th>RTSP</th><th>Gate</th><th>Health</th><th>Action</th></tr></thead>
+            <thead><tr><th>Name</th><th>RTSP</th><th>Adapter</th><th>Gate</th><th>Health</th><th>Action</th></tr></thead>
             <tbody id="camera-rows"></tbody>
         </table>
     </section>

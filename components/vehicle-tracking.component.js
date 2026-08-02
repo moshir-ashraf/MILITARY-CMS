@@ -7,7 +7,8 @@ module.exports = function vehicleTrackingComponent() {
         defaultConfig: {
             maxLostFrames: 24
         },
-        requiredModels: ['deepsort-core'],
+        requiredModels: ['bytetrack'],
+        supportedModels: ['bytetrack'],
         createRuntime() {
             return {
                 async start() {},

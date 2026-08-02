@@ -7,7 +7,8 @@ module.exports = function vehicleDetectionComponent() {
         defaultConfig: {
             confidenceThreshold: 0.45
         },
-        requiredModels: ['yolo-vehicle-v1'],
+        requiredModels: ['yolo11n-coco'],
+        supportedModels: ['yolo11n-coco'],
         createRuntime() {
             return {
                 async start() {},

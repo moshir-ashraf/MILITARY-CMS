@@ -7,7 +7,8 @@ module.exports = function licensePlateRecognitionComponent() {
         defaultConfig: {
             language: 'en'
         },
-        requiredModels: ['lpr-ocr-v1'],
+        requiredModels: ['paddleocr-en'],
+        supportedModels: ['paddleocr-en'],
         createRuntime() {
             return {
                 async start() {},

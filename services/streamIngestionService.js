@@ -9,11 +9,18 @@ class StreamIngestionService {
 
     async initialize() {
         this.eventBus.subscribe('camera.created', ({ camera }) => {
+            if ((camera.adapter || 'rtsp') !== 'simulated') {
+                return;
+            }
             this.startWorker(camera).catch((error) => {
                 this.logger.error('Failed starting camera worker', { cameraId: camera.id, error: error.message });
             });
         });
         this.eventBus.subscribe('camera.updated', ({ camera }) => {
+            if ((camera.adapter || 'rtsp') !== 'simulated') {
+                this.stopWorker(camera.id);
+                return;
+            }
             this.restartWorker(camera).catch((error) => {
                 this.logger.error('Failed restarting camera worker', { cameraId: camera.id, error: error.message });
             });
@@ -22,7 +29,7 @@ class StreamIngestionService {
             this.stopWorker(camera.id);
         });
 
-        const cameras = this.cameraManager.list().filter((camera) => camera.enabled === true);
+        const cameras = this.cameraManager.list().filter((camera) => camera.enabled === true && camera.adapter === 'simulated');
         for (const camera of cameras) {
             await this.startWorker(camera);
         }
@@ -45,7 +52,7 @@ class StreamIngestionService {
     }
 
     async startWorker(camera) {
-        if (!camera || !camera.id || camera.enabled === false) {
+        if (!camera || !camera.id || camera.enabled === false || camera.adapter !== 'simulated') {
             return;
         }
         if (this.workers.has(camera.id)) {

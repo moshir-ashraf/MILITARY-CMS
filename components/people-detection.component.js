@@ -7,7 +7,8 @@ module.exports = function peopleDetectionComponent() {
         defaultConfig: {
             confidenceThreshold: 0.5
         },
-        requiredModels: ['yolo-people-v1'],
+        requiredModels: ['yolo11n-coco'],
+        supportedModels: ['yolo11n-coco'],
         createRuntime() {
             return {
                 async start() {},

@@ -45,3 +45,36 @@
 {"timestamp":"2026-08-02T11:11:00.916Z","level":"INFO","message":"Alert manager initialized","details":null}
 {"timestamp":"2026-08-02T11:11:00.916Z","level":"INFO","message":"Analytics service initialized","details":null}
 {"timestamp":"2026-08-02T11:11:00.918Z","level":"INFO","message":"Dataset collection service initialized","details":null}
+{"timestamp":"2026-08-02T11:16:08.051Z","level":"INFO","message":"Component loaded","details":{"componentId":"license-plate-recognition","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:16:08.067Z","level":"INFO","message":"Component loaded","details":{"componentId":"people-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:16:08.076Z","level":"INFO","message":"Component loaded","details":{"componentId":"troop-civilian-classification","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:16:08.086Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:16:08.095Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-reid","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:16:08.107Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-tracking","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:16:08.108Z","level":"INFO","message":"Gate manager initialized","details":null}
+{"timestamp":"2026-08-02T11:16:08.109Z","level":"INFO","message":"Vision service client initialized","details":null}
+{"timestamp":"2026-08-02T11:16:08.109Z","level":"INFO","message":"Alert manager initialized","details":null}
+{"timestamp":"2026-08-02T11:16:08.110Z","level":"INFO","message":"Analytics service initialized","details":null}
+{"timestamp":"2026-08-02T11:16:08.112Z","level":"INFO","message":"Dataset collection service initialized","details":null}
+{"timestamp":"2026-08-02T11:21:24.700Z","level":"INFO","message":"Component loaded","details":{"componentId":"license-plate-recognition","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:21:24.713Z","level":"INFO","message":"Component loaded","details":{"componentId":"people-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:21:24.725Z","level":"INFO","message":"Component loaded","details":{"componentId":"troop-civilian-classification","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:21:24.735Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:21:24.746Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-reid","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:21:24.759Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-tracking","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:21:24.761Z","level":"INFO","message":"Gate manager initialized","details":null}
+{"timestamp":"2026-08-02T11:21:24.762Z","level":"INFO","message":"Vision service client initialized","details":null}
+{"timestamp":"2026-08-02T11:21:24.763Z","level":"INFO","message":"Alert manager initialized","details":null}
+{"timestamp":"2026-08-02T11:21:24.765Z","level":"INFO","message":"Analytics service initialized","details":null}
+{"timestamp":"2026-08-02T11:21:24.767Z","level":"INFO","message":"Dataset collection service initialized","details":null}
+{"timestamp":"2026-08-02T11:28:26.299Z","level":"INFO","message":"Component loaded","details":{"componentId":"license-plate-recognition","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:28:26.311Z","level":"INFO","message":"Component loaded","details":{"componentId":"people-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:28:26.319Z","level":"INFO","message":"Component loaded","details":{"componentId":"troop-civilian-classification","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:28:26.327Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:28:26.351Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-reid","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:28:26.376Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-tracking","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:28:26.378Z","level":"INFO","message":"Gate manager initialized","details":null}
+{"timestamp":"2026-08-02T11:28:26.379Z","level":"INFO","message":"Vision service client initialized","details":null}
+{"timestamp":"2026-08-02T11:28:26.381Z","level":"INFO","message":"Alert manager initialized","details":null}
+{"timestamp":"2026-08-02T11:28:26.382Z","level":"INFO","message":"Analytics service initialized","details":null}
+{"timestamp":"2026-08-02T11:28:26.384Z","level":"INFO","message":"Dataset collection service initialized","details":null}

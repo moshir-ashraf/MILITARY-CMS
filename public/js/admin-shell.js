@@ -46,6 +46,7 @@
                 <tr>
                     <td>${item.name}</td>
                     <td>${item.rtspUrl}</td>
+                    <td>${item.adapter || 'rtsp'}</td>
                     <td>${item.gateId || '-'}</td>
                     <td>${item.health}</td>
                     <td><button data-id="${item.id}" class="delete-camera">Delete</button></td>
@@ -60,6 +61,7 @@
                 body: JSON.stringify({
                     name: form.name.value.trim(),
                     rtspUrl: form.rtspUrl.value.trim(),
+                    adapter: form.adapter.value,
                     gateId: form.gateId.value.trim(),
                     description: form.description.value.trim(),
                     enabled: form.enabled.checked
@@ -138,10 +140,12 @@
                     <td>${item.name}</td>
                     <td>${item.version}</td>
                     <td>${item.health}</td>
+                    <td>${item.missingRequiredModels && item.missingRequiredModels.length > 0 ? item.missingRequiredModels.join(', ') : '-'}</td>
                     <td>${item.enabled ? 'Yes' : 'No'}</td>
                     <td>
                         <button class="toggle-component" data-id="${item.id}" data-enabled="${item.enabled ? '1' : '0'}">${item.enabled ? 'Disable' : 'Enable'}</button>
                         <button class="reload-component" data-id="${item.id}">Reload</button>
+                        <button class="install-models" data-id="${item.id}">Install Model(s)</button>
                     </td>
                 </tr>
             `).join('');
@@ -162,6 +166,15 @@
                 await request(`/api/components/${encodeURIComponent(reload.dataset.id)}/reload`, {
                     method: 'POST',
                     body: JSON.stringify({})
+                });
+                await load();
+                return;
+            }
+            const install = event.target.closest('.install-models');
+            if (install) {
+                await request(`/api/components/${encodeURIComponent(install.dataset.id)}/install`, {
+                    method: 'POST',
+                    body: JSON.stringify({ execute: true })
                 });
                 await load();
             }

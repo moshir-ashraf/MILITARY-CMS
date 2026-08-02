@@ -2,6 +2,16 @@ function getContainer(req) {
     return req.app.locals.container;
 }
 
+async function installComponentModels(req, res) {
+    const c = getContainer(req);
+    const execute = (req.body || {}).execute !== false;
+    const result = await c.componentManager.installComponentModels(String(req.params.id || ''), { execute });
+    if (!result) {
+        return safeJson(res, { success: false, message: 'Component not found' }, 404);
+    }
+    return safeJson(res, { success: true, result });
+}
+
 function safeJson(res, payload, statusCode) {
     return res.status(statusCode || 200).json(payload);
 }
@@ -21,7 +31,10 @@ async function getDashboardStats(req, res) {
         recentActivity: stats.recentActivity || [],
         recentAlerts: alerts,
         components: c.componentManager.list(),
-        streamWorkers: c.streamIngestionService.getStatus()
+        streamWorkers: c.streamIngestionService.getStatus(),
+        rtspWorkers: c.rtspAdapterService && c.rtspAdapterService.getStatus
+            ? c.rtspAdapterService.getStatus()
+            : []
     });
 }
 
@@ -91,6 +104,11 @@ async function deleteGate(req, res) {
 function listComponents(req, res) {
     const c = getContainer(req);
     return safeJson(res, { success: true, items: c.componentManager.list() });
+}
+
+function listComponentModelCatalog(req, res) {
+    const c = getContainer(req);
+    return safeJson(res, { success: true, items: c.componentManager.getModelCatalog() });
 }
 
 async function toggleComponent(req, res) {
@@ -202,9 +220,11 @@ module.exports = {
     updateGate,
     deleteGate,
     listComponents,
+    listComponentModelCatalog,
     toggleComponent,
     reloadComponent,
     configureComponent,
+    installComponentModels,
     listAlerts,
     listDataset,
     deleteDataset,
