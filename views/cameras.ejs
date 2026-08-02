@@ -7,7 +7,13 @@
     <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
     <link rel="stylesheet" href="/public/css/admin-shell.css">
 </head>
-<body data-page="cameras">
+<body data-page="cameras"
+      data-label-delete="<%= t('common.delete') %>"
+      data-request-failed="<%= t('common.requestFailed') %>"
+      data-health-online="<%= t('health.online') %>"
+      data-health-offline="<%= t('health.offline') %>"
+      data-health-disabled="<%= t('health.disabled') %>"
+      data-health-unknown="<%= t('health.unknown') %>">
 <header class="topbar">
     <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
     <nav>
@@ -40,13 +46,13 @@
             <input name="gateId" placeholder="<%= t('cameras.gatePlaceholder') %>">
             <input name="description" placeholder="<%= t('cameras.descriptionPlaceholder') %>">
             <label><input type="checkbox" name="enabled" checked> <%= t('common.enabled') %></label>
-            <button type="submit">Add</button>
+            <button type="submit"><%= t('common.add') %></button>
         </form>
     </section>
     <section class="card">
         <h2><%= t('cameras.configuredTitle') %></h2>
         <table>
-            <thead><tr><th>Name</th><th>RTSP</th><th>Adapter</th><th>Gate</th><th>Health</th><th>Action</th></tr></thead>
+            <thead><tr><th><%= t('common.name') %></th><th><%= t('common.rtsp') %></th><th><%= t('cameras.tableAdapter') %></th><th><%= t('common.gate') %></th><th><%= t('common.health') %></th><th><%= t('common.action') %></th></tr></thead>
             <tbody id="camera-rows"></tbody>
         </table>
     </section>

@@ -83,7 +83,8 @@ async function bootstrap({ rootPath }) {
     const rtspAdapterService = new RtspAdapterService({
         eventBus,
         logger,
-        cameraManager
+        cameraManager,
+        config
     });
     const detectionPipelineService = new DetectionPipelineService({
         eventBus,

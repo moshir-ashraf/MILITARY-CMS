@@ -7,7 +7,20 @@
     <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
     <link rel="stylesheet" href="/public/css/admin-shell.css">
 </head>
-<body data-page="components">
+<body data-page="components"
+      data-label-yes="<%= t('common.yes') %>"
+      data-label-no="<%= t('common.no') %>"
+      data-label-enable="<%= t('components.enable') %>"
+      data-label-disable="<%= t('components.disable') %>"
+      data-label-reload="<%= t('components.reload') %>"
+      data-label-install-models="<%= t('components.installModels') %>"
+      data-request-failed="<%= t('common.requestFailed') %>"
+      data-health-healthy="<%= t('health.healthy') %>"
+      data-health-degraded="<%= t('health.degraded') %>"
+      data-health-model-not-installed="<%= t('health.modelNotInstalled') %>"
+      data-health-running="<%= t('health.running') %>"
+      data-health-stopped="<%= t('health.stopped') %>"
+      data-health-unknown="<%= t('health.unknown') %>">
 <header class="topbar">
     <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
     <nav>
@@ -29,9 +42,9 @@
 </header>
 <main class="page">
     <section class="card">
-        <h2>Component Manager</h2>
+        <h2><%= t('components.managerTitle') %></h2>
         <table>
-            <thead><tr><th>Name</th><th>Version</th><th>Health</th><th>Missing Models</th><th>Enabled</th><th>Actions</th></tr></thead>
+            <thead><tr><th><%= t('common.name') %></th><th><%= t('common.version') %></th><th><%= t('common.health') %></th><th><%= t('components.missingModels') %></th><th><%= t('common.enabled') %></th><th><%= t('common.actions') %></th></tr></thead>
             <tbody id="component-rows"></tbody>
         </table>
     </section>

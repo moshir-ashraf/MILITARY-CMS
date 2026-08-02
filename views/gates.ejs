@@ -7,7 +7,9 @@
     <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
     <link rel="stylesheet" href="/public/css/admin-shell.css">
 </head>
-<body data-page="gates">
+<body data-page="gates"
+      data-label-delete="<%= t('common.delete') %>"
+      data-request-failed="<%= t('common.requestFailed') %>">
 <header class="topbar">
     <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
     <nav>
@@ -36,18 +38,18 @@
                 <option value="entry"><%= t('gates.entry') %></option>
                 <option value="exit"><%= t('gates.exit') %></option>
             </select>
-            <input name="cameraIds" placeholder="Camera IDs (comma separated)">
+            <input name="cameraIds" placeholder="<%= t('gates.cameraIdsPlaceholder') %>">
             <input name="lineX1" type="number" step="0.01" min="0" max="1" value="0.2">
             <input name="lineY1" type="number" step="0.01" min="0" max="1" value="0.5">
             <input name="lineX2" type="number" step="0.01" min="0" max="1" value="0.8">
             <input name="lineY2" type="number" step="0.01" min="0" max="1" value="0.5">
-            <button type="submit">Add</button>
+            <button type="submit"><%= t('common.add') %></button>
         </form>
     </section>
     <section class="card">
         <h2><%= t('gates.configuredTitle') %></h2>
         <table>
-            <thead><tr><th>Name</th><th>Direction</th><th>Action</th></tr></thead>
+            <thead><tr><th><%= t('common.name') %></th><th><%= t('common.direction') %></th><th><%= t('common.action') %></th></tr></thead>
             <tbody id="gate-rows"></tbody>
         </table>
     </section>

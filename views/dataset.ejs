@@ -7,7 +7,9 @@
     <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
     <link rel="stylesheet" href="/public/css/admin-shell.css">
 </head>
-<body data-page="dataset">
+<body data-page="dataset"
+      data-label-delete="<%= t('common.delete') %>"
+      data-request-failed="<%= t('common.requestFailed') %>">
 <header class="topbar">
     <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
     <nav>
@@ -39,7 +41,7 @@
     <section class="card">
         <h2><%= t('dataset.imagesTitle') %></h2>
         <table>
-            <thead><tr><th>File</th><th>Track</th><th>Timestamp</th><th>Label</th><th>Action</th></tr></thead>
+            <thead><tr><th><%= t('common.file') %></th><th><%= t('common.track') %></th><th><%= t('common.timestamp') %></th><th><%= t('common.label') %></th><th><%= t('common.action') %></th></tr></thead>
             <tbody id="dataset-rows"></tbody>
         </table>
     </section>

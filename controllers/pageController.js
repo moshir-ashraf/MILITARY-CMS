@@ -19,8 +19,8 @@ async function login(req, res) {
     if (result.status !== 'OK') {
         return res.status(401).render('login', {
             errorMessage: result.status === 'AWAITING_APPROVAL'
-                ? 'Account awaiting approval.'
-                : 'Invalid credentials.',
+                ? req.t('auth.awaitingApproval')
+                : req.t('auth.invalidCredentials'),
             appName: req.t('app.name')
         });
     }
@@ -42,6 +42,9 @@ async function dashboard(req, res) {
     const components = container.componentManager.list();
     const registry = await container.analyticsService.listVehicleRegistry();
     const visits = await container.analyticsService.listVehicleVisits(20);
+    const dependencies = container.rtspAdapterService && container.rtspAdapterService.getRuntimeInfo
+        ? container.rtspAdapterService.getRuntimeInfo()
+        : { ffmpegExecutable: '', ffmpegAvailable: false };
     return res.render('dashboard', {
         account: req.session.account,
         stats,
@@ -51,6 +54,7 @@ async function dashboard(req, res) {
         vehicleRegistry: registry,
         recentVisits: visits,
         components,
+        dependencies,
         appName: req.t('app.name')
     });
 }

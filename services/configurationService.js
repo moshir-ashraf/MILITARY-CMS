@@ -9,6 +9,7 @@ const DEFAULT_CONFIG = {
         streamFrameIntervalMs: 1200,
         installedModels: [],
         autoInstallModels: false,
+        ffmpegPath: '',
         visionService: {
             endpoint: '',
             timeoutMs: 2500

@@ -7,7 +7,7 @@
     <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
     <link rel="stylesheet" href="/public/css/admin-shell.css">
 </head>
-<body data-page="status">
+<body data-page="status" data-request-failed="<%= t('common.requestFailed') %>">
 <main class="auth-wrap">
     <section class="card">
         <div class="topbar-actions auth-actions">
@@ -20,7 +20,7 @@
         </div>
         <h1><%= title %></h1>
         <p><%= message %></p>
-        <p>Status <%= statusCode %></p>
+        <p><%= t('status.statusPrefix') %> <%= statusCode %></p>
         <a href="<%= backUrl %>"><%= backLabel %></a>
     </section>
 </main>

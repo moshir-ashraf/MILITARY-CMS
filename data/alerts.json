@@ -1,1 +1,392 @@
-[]
+[
+  {
+    "_id": "30ce13b2-a46a-49d5-a24a-e8ce4979d01f",
+    "createdAt": "2026-08-02T12:33:16.771Z",
+    "updatedAt": "2026-08-02T12:33:16.775Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "6ccc935f-b23e-4593-9501-59af919cdebc",
+    "createdAt": "2026-08-02T12:33:17.255Z",
+    "updatedAt": "2026-08-02T12:33:17.258Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "535c780d-877a-4636-be84-133cf980d649",
+    "createdAt": "2026-08-02T12:33:41.718Z",
+    "updatedAt": "2026-08-02T12:33:41.720Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "7eaa3998-ff6d-47bd-876b-feffe8ab8047",
+    "createdAt": "2026-08-02T12:33:42.300Z",
+    "updatedAt": "2026-08-02T12:33:42.303Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "5bce97c5-d975-4915-b5ad-f36e56a10415",
+    "createdAt": "2026-08-02T12:34:09.746Z",
+    "updatedAt": "2026-08-02T12:34:09.751Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "7a0ca356-1bd7-4207-8c9f-9b99e4b6460a",
+    "createdAt": "2026-08-02T12:34:26.172Z",
+    "updatedAt": "2026-08-02T12:34:26.174Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "67ab44f3-70ca-42d5-a0f4-30bf72b40306",
+    "createdAt": "2026-08-02T12:34:36.636Z",
+    "updatedAt": "2026-08-02T12:34:36.639Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "805cc4c9-6383-4bf6-99cf-a9abe4546ee0",
+    "createdAt": "2026-08-02T12:34:49.263Z",
+    "updatedAt": "2026-08-02T12:34:49.266Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "5e22b498-1f45-4dda-9a70-192b5b1e3311",
+    "createdAt": "2026-08-02T12:34:54.251Z",
+    "updatedAt": "2026-08-02T12:34:54.253Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "fe31ef83-9704-452c-a3d4-cc0279b6898b",
+    "createdAt": "2026-08-02T12:36:10.527Z",
+    "updatedAt": "2026-08-02T12:36:13.533Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "3430b7a3-929b-4f00-a62b-f3465add5040",
+    "createdAt": "2026-08-02T12:36:13.814Z",
+    "updatedAt": "2026-08-02T12:36:14.184Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "c8ee9672-423f-4cdf-8937-dddce7c5ed05",
+    "createdAt": "2026-08-02T12:36:16.043Z",
+    "updatedAt": "2026-08-02T12:36:16.717Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "049e65ff-dbcf-4a79-b9ed-76d2e4e6b10f",
+    "createdAt": "2026-08-02T12:39:49.936Z",
+    "updatedAt": "2026-08-02T12:39:49.942Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "820858c9-a567-4bf4-a7bd-3826914edde1",
+    "createdAt": "2026-08-02T12:39:55.063Z",
+    "updatedAt": "2026-08-02T12:39:55.071Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-outside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "dd49a31d-bb5a-449c-a6e8-dd1a1fda6957",
+    "createdAt": "2026-08-02T12:39:57.109Z",
+    "updatedAt": "2026-08-02T12:39:57.112Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "c8a75457-d89b-43a5-a5b3-b50cf30ba0da",
+    "createdAt": "2026-08-02T12:39:57.166Z",
+    "updatedAt": "2026-08-02T12:39:57.350Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "5072b77b-25e8-473a-b6e0-0118229a85bd",
+    "createdAt": "2026-08-02T12:40:23.659Z",
+    "updatedAt": "2026-08-02T12:40:23.700Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "abce469f-c382-40ac-a0ae-966de485536d",
+    "createdAt": "2026-08-02T12:43:02.739Z",
+    "updatedAt": "2026-08-02T12:43:02.743Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "4e2d5b40-5f48-4273-80ea-697cc2141ef6",
+    "createdAt": "2026-08-02T12:43:08.319Z",
+    "updatedAt": "2026-08-02T12:43:08.321Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "5aee3043-248c-4cd9-a424-36ccb707c914",
+    "createdAt": "2026-08-02T12:43:31.726Z",
+    "updatedAt": "2026-08-02T12:43:31.729Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "db70d3bd-2468-47e3-9f44-f425904a0eca",
+    "createdAt": "2026-08-02T12:43:36.736Z",
+    "updatedAt": "2026-08-02T12:43:36.739Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-outside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "9b94c939-cdf2-4bb6-bc03-361be8736645",
+    "createdAt": "2026-08-02T12:43:38.817Z",
+    "updatedAt": "2026-08-02T12:43:38.821Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "c38daf4b-8ae1-41ce-b13c-0fb8ee8c2479",
+    "createdAt": "2026-08-02T12:43:46.252Z",
+    "updatedAt": "2026-08-02T12:43:46.262Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "8ac7229e-d1bd-4d80-bad8-d81931210c94",
+    "createdAt": "2026-08-02T12:44:17.402Z",
+    "updatedAt": "2026-08-02T12:44:17.405Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "333681df-245c-48f3-b08d-68df2da99227",
+    "createdAt": "2026-08-02T12:44:31.777Z",
+    "updatedAt": "2026-08-02T12:44:31.779Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "103c4177-952f-488a-8868-fa5c2276a375",
+    "createdAt": "2026-08-02T12:45:04.986Z",
+    "updatedAt": "2026-08-02T12:45:04.989Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-outside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "40ca0642-e335-4478-af7b-b58ca3780919",
+    "createdAt": "2026-08-02T12:45:11.658Z",
+    "updatedAt": "2026-08-02T12:45:11.663Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "a181bdf7-692b-4647-ac2c-c4be62ef3c20",
+    "createdAt": "2026-08-02T12:45:18.515Z",
+    "updatedAt": "2026-08-02T12:45:18.668Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "ceb9d070-f4e2-41b9-a187-4ded38de31d2",
+    "createdAt": "2026-08-02T12:45:49.714Z",
+    "updatedAt": "2026-08-02T12:45:49.717Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "eb94e0d3-7b47-42ce-a86b-01d6d433d6c9",
+    "createdAt": "2026-08-02T12:45:57.231Z",
+    "updatedAt": "2026-08-02T12:45:57.234Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-2"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "05ecf932-f43f-4551-b618-6c456d9e4864",
+    "createdAt": "2026-08-02T12:46:01.556Z",
+    "updatedAt": "2026-08-02T12:46:01.573Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "d30934ce-3b94-4cb4-bde0-72d0ff67ce5c",
+    "createdAt": "2026-08-02T12:46:29.380Z",
+    "updatedAt": "2026-08-02T12:46:30.970Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "0b9a27ac-c289-4e29-816b-cb5a43da30b7",
+    "createdAt": "2026-08-02T12:47:06.728Z",
+    "updatedAt": "2026-08-02T12:47:06.734Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "1e56a438-4332-47d3-9b51-fc2ee5a365f6",
+    "createdAt": "2026-08-02T12:47:09.298Z",
+    "updatedAt": "2026-08-02T12:47:09.447Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "e8f245bf-bb2a-4ec3-a724-d16dd08deffc",
+    "createdAt": "2026-08-02T12:47:33.655Z",
+    "updatedAt": "2026-08-02T12:47:33.746Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "e9564cad-5752-4946-a8c6-853ec8e79fc5",
+    "createdAt": "2026-08-02T12:48:05.119Z",
+    "updatedAt": "2026-08-02T12:48:05.124Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "4a913607-e6ae-4a72-a291-2150895a39c6",
+    "createdAt": "2026-08-02T12:49:02.597Z",
+    "updatedAt": "2026-08-02T12:49:03.004Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "8e3ca54f-a5fe-430e-ae36-f1d1ab19b399",
+    "createdAt": "2026-08-02T12:50:05.348Z",
+    "updatedAt": "2026-08-02T12:50:05.772Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-front-inside-1"
+    },
+    "acknowledged": false
+  },
+  {
+    "_id": "32e04329-ecc4-46c8-86b8-97e5582cb865",
+    "createdAt": "2026-08-02T12:50:09.151Z",
+    "updatedAt": "2026-08-02T12:50:09.154Z",
+    "type": "camera.stream.stopped",
+    "payload": {
+      "cameraId": "cam-back-inside-1"
+    },
+    "acknowledged": false
+  }
+]

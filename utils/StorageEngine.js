@@ -5,6 +5,7 @@ const crypto = require("crypto");
 class StorageEngine {
   constructor(root) {
     this.root = root;
+    this.modelLocks = new Map();
     this.models = {
       userModel: "users.json",
       alertModel: "alerts.json",
@@ -16,6 +17,21 @@ class StorageEngine {
       personEventModel: "person-events.json",
       datasetImageModel: "dataset-images.json"
     };
+  }
+
+  async withModelLock(model, operation) {
+    const tail = this.modelLocks.get(model) || Promise.resolve();
+    let unlock;
+    const lock = new Promise((resolve) => {
+      unlock = resolve;
+    });
+    this.modelLocks.set(model, tail.then(() => lock));
+    await tail;
+    try {
+      return await operation();
+    } finally {
+      unlock();
+    }
   }
 
   async loadSeedData(file) {
@@ -37,7 +53,7 @@ class StorageEngine {
 
   async ensure() {
     await fs.mkdir(this.root, { recursive: true });
-    
+
     await Promise.all(
       Object.values(this.models).map(async (file) => {
         const fullPath = path.join(this.root, file);
@@ -46,7 +62,6 @@ class StorageEngine {
         } catch {
           try {
             const defaultData = await this.loadSeedData(file);
-
             await fs.writeFile(fullPath, JSON.stringify(defaultData, null, 2), "utf8");
             console.log(`Successfully seeded ${file} to writable folder directory paths.`);
           } catch (seedError) {
@@ -54,101 +69,134 @@ class StorageEngine {
             await fs.writeFile(fullPath, "[]", "utf8");
           }
         }
-      }),
+      })
     );
   }
 
-
   async read(model) {
+    return this.withModelLock(model, async () => {
+      return this.readUnlocked(model);
+    });
+  }
+
+  async readUnlocked(model) {
     await this.ensure();
     const fullPath = this.pathFor(model);
     const raw = await fs.readFile(fullPath, "utf8");
-    return JSON.parse(raw || "[]");
+    try {
+      return JSON.parse(raw || "[]");
+    } catch (error) {
+      throw new Error(`Failed parsing ${model} (${fullPath}): ${error.message}`);
+    }
   }
 
   async write(model, records) {
+    return this.withModelLock(model, async () => {
+      await this.writeUnlocked(model, records);
+    });
+  }
+
+  async writeUnlocked(model, records) {
     await this.ensure();
     const fullPath = this.pathFor(model);
-    await fs.writeFile(fullPath, `${JSON.stringify(records, null, 2)}\n`, "utf8");
+    const tempPath = `${fullPath}.tmp-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    await fs.writeFile(tempPath, `${JSON.stringify(records, null, 2)}\n`, "utf8");
+    await fs.rename(tempPath, fullPath);
   }
 
   async create(model, data) {
-    const records = await this.read(model);
-    const now = new Date().toISOString();
-    const record = {
-      _id: data._id || crypto.randomUUID(),
-      createdAt: data.createdAt || now,
-      updatedAt: now,
-      ...data,
-    };
-    records.push(record);
-    await this.write(model, records);
-    return record;
+    return this.withModelLock(model, async () => {
+      const records = await this.readUnlocked(model);
+      const now = new Date().toISOString();
+      const record = {
+        _id: data._id || crypto.randomUUID(),
+        createdAt: data.createdAt || now,
+        updatedAt: now,
+        ...data
+      };
+      records.push(record);
+      await this.writeUnlocked(model, records);
+      return record;
+    });
   }
 
   async findOne(model, clause) {
-    const records = await this.read(model);
-    return records.find((record) => this.matches(record, clause)) || null;
+    return this.withModelLock(model, async () => {
+      const records = await this.readUnlocked(model);
+      return records.find((record) => this.matches(record, clause)) || null;
+    });
   }
 
   async find(model, clause = null) {
-    const records = await this.read(model);
-    if (!clause) return records;
-    return records.filter((record) => this.matches(record, clause));
+    return this.withModelLock(model, async () => {
+      const records = await this.readUnlocked(model);
+      if (!clause) return records;
+      return records.filter((record) => this.matches(record, clause));
+    });
   }
 
   async updateOne(model, clause, newData) {
-    const records = await this.read(model);
-    const index = records.findIndex((record) => this.matches(record, clause));
-    if (index === -1) return null;
-    records[index] = {
-      ...records[index],
-      ...newData,
-      updatedAt: new Date().toISOString(),
-    };
-    await this.write(model, records);
-    return records[index];
+    return this.withModelLock(model, async () => {
+      const records = await this.readUnlocked(model);
+      const index = records.findIndex((record) => this.matches(record, clause));
+      if (index === -1) return null;
+      records[index] = {
+        ...records[index],
+        ...newData,
+        updatedAt: new Date().toISOString()
+      };
+      await this.writeUnlocked(model, records);
+      return records[index];
+    });
   }
 
   async updateMany(model, clause, newData) {
-    const records = await this.read(model);
-    const now = new Date().toISOString();
-    let modifiedCount = 0;
-    const updated = records.map((record) => {
-      if (!this.matches(record, clause)) return record;
-      modifiedCount += 1;
-      return {
-        ...record,
-        ...newData,
-        updatedAt: now,
-      };
+    return this.withModelLock(model, async () => {
+      const records = await this.readUnlocked(model);
+      const now = new Date().toISOString();
+      let modifiedCount = 0;
+      const updated = records.map((record) => {
+        if (!this.matches(record, clause)) return record;
+        modifiedCount += 1;
+        return {
+          ...record,
+          ...newData,
+          updatedAt: now
+        };
+      });
+      if (modifiedCount > 0) {
+        await this.writeUnlocked(model, updated);
+      }
+      return { modifiedCount };
     });
-    if (modifiedCount > 0) {
-      await this.write(model, updated);
-    }
-    return { modifiedCount };
   }
 
   async deleteOne(model, clause) {
-    const records = await this.read(model);
-    const index = records.findIndex((record) => this.matches(record, clause));
-    if (index === -1) return null;
-    const [removed] = records.splice(index, 1);
-    await this.write(model, records);
-    return removed;
+    return this.withModelLock(model, async () => {
+      const records = await this.readUnlocked(model);
+      const index = records.findIndex((record) => this.matches(record, clause));
+      if (index === -1) return null;
+      const [removed] = records.splice(index, 1);
+      await this.writeUnlocked(model, records);
+      return removed;
+    });
   }
 
   async deleteMany(model, clause) {
-    const records = await this.read(model);
-    const keep = records.filter((record) => !this.matches(record, clause));
-    const deletedCount = records.length - keep.length;
-    await this.write(model, keep);
-    return { deletedCount };
+    return this.withModelLock(model, async () => {
+      const records = await this.readUnlocked(model);
+      const keep = records.filter((record) => !this.matches(record, clause));
+      const deletedCount = records.length - keep.length;
+      await this.writeUnlocked(model, keep);
+      return { deletedCount };
+    });
   }
 
   async count(model) {
-    const records = await this.read(model);
-    return records.length;
+    return this.withModelLock(model, async () => {
+      const records = await this.readUnlocked(model);
+      return records.length;
+    });
   }
 
   matches(record, clause) {

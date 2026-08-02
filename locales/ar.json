@@ -15,9 +15,36 @@
     "theme": "المظهر",
     "themeToggle": "تبديل المظهر",
     "save": "حفظ",
+    "add": "إضافة",
     "delete": "حذف",
     "enabled": "مفعل",
-    "disabled": "معطل"
+    "disabled": "معطل",
+    "yes": "نعم",
+    "no": "لا",
+    "name": "الاسم",
+    "version": "الإصدار",
+    "health": "الحالة",
+    "actions": "إجراءات",
+    "action": "إجراء",
+    "file": "الملف",
+    "track": "المسار",
+    "timestamp": "الوقت",
+    "label": "الوسم",
+    "plate": "اللوحة",
+    "owner": "المالك",
+    "department": "القسم",
+    "notes": "ملاحظات",
+    "vehicle": "المركبة",
+    "entry": "دخول",
+    "exit": "خروج",
+    "durationSeconds": "المدة (ث)",
+    "direction": "الاتجاه",
+    "adapter": "المحوّل",
+    "gate": "البوابة",
+    "rtsp": "RTSP",
+    "back": "رجوع",
+    "requestFailed": "فشل الطلب",
+    "event": "حدث"
   },
   "login": {
     "title": "تسجيل دخول الإدارة",
@@ -27,7 +54,9 @@
   },
   "auth": {
     "loginRequired": "يلزم تسجيل الدخول",
-    "unauthorized": "غير مسموح لك بالدخول إلى هذه الصفحة."
+    "unauthorized": "غير مسموح لك بالدخول إلى هذه الصفحة.",
+    "invalidCredentials": "بيانات الدخول غير صحيحة.",
+    "awaitingApproval": "الحساب بانتظار الموافقة."
   },
   "dashboard": {
     "camerasOnline": "الكاميرات المتصلة",
@@ -36,7 +65,13 @@
     "exitsToday": "خروج اليوم",
     "componentStatus": "حالة المكوّنات",
     "recentAlerts": "آخر التنبيهات",
-    "recentActivity": "آخر النشاطات"
+    "recentActivity": "آخر النشاطات",
+    "peopleEventsToday": "أحداث الأشخاص اليوم",
+    "dependencies": "الاعتماديات",
+    "ffmpeg": "FFmpeg",
+    "installed": "مثبت",
+    "notInstalled": "غير مثبت",
+    "executablePath": "مسار الملف التنفيذي"
   },
   "cameras": {
     "addTitle": "إضافة كاميرا",
@@ -46,17 +81,45 @@
     "adapterSimulated": "محاكاة (بديل)",
     "gatePlaceholder": "معرف البوابة",
     "descriptionPlaceholder": "الوصف",
-    "configuredTitle": "الكاميرات المهيأة"
+    "configuredTitle": "الكاميرات المهيأة",
+    "tableAdapter": "المحوّل"
   },
   "gates": {
     "addTitle": "إضافة بوابة",
     "namePlaceholder": "اسم البوابة",
     "entry": "دخول",
     "exit": "خروج",
-    "configuredTitle": "البوابات المهيأة"
+    "configuredTitle": "البوابات المهيأة",
+    "cameraIdsPlaceholder": "معرّفات الكاميرات (مفصولة بفواصل)"
+  },
+  "components": {
+    "managerTitle": "مدير المكوّنات",
+    "missingModels": "النماذج المفقودة",
+    "installModels": "تثبيت النموذج/النماذج",
+    "reload": "إعادة تحميل",
+    "enable": "تفعيل",
+    "disable": "تعطيل"
   },
   "dataset": {
     "settingsTitle": "إعدادات جمع البيانات",
     "imagesTitle": "الصور المجمعة"
+  },
+  "status": {
+    "notFoundTitle": "غير موجود",
+    "notFoundMessage": "الصفحة المطلوبة غير موجودة.",
+    "serverErrorTitle": "خطأ في الخادم",
+    "serverErrorMessage": "حدث خطأ غير متوقع في الخادم.",
+    "statusPrefix": "الحالة"
+  },
+  "health": {
+    "online": "متصل",
+    "offline": "غير متصل",
+    "disabled": "معطل",
+    "unknown": "غير معروف",
+    "healthy": "سليم",
+    "degraded": "متدهور",
+    "modelNotInstalled": "النموذج غير مثبت",
+    "running": "قيد التشغيل",
+    "stopped": "متوقف"
   }
 }

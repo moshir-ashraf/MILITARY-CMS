@@ -41,10 +41,10 @@ async function start() {
     app.use((req, res) => {
         res.status(404).render('status', {
             statusCode: 404,
-            title: 'Not Found',
-            message: 'The requested page was not found.',
+            title: req.t('status.notFoundTitle'),
+            message: req.t('status.notFoundMessage'),
             backUrl: req.session && req.session.account ? '/dashboard' : '/login',
-            backLabel: 'Back',
+            backLabel: req.t('common.back'),
             appName: req.t('app.name')
         });
     });
@@ -56,10 +56,10 @@ async function start() {
         console.error(error);
         return res.status(500).render('status', {
             statusCode: 500,
-            title: 'Server Error',
-            message: 'Unexpected server error.',
+            title: req.t('status.serverErrorTitle'),
+            message: req.t('status.serverErrorMessage'),
             backUrl: req.session && req.session.account ? '/dashboard' : '/login',
-            backLabel: 'Back',
+            backLabel: req.t('common.back'),
             appName: req.t('app.name')
         });
     });

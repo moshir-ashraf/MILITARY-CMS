@@ -1,4 +1,23 @@
 (function () {
+    function label(name, fallback) {
+        const value = document.body && document.body.dataset ? document.body.dataset[name] : '';
+        return value || fallback;
+    }
+
+    function localizeStatus(value) {
+        const key = String(value || '').trim().toLowerCase();
+        if (key === 'model not installed') return label('healthModelNotInstalled', value);
+        if (key === 'online') return label('healthOnline', value);
+        if (key === 'offline') return label('healthOffline', value);
+        if (key === 'disabled') return label('healthDisabled', value);
+        if (key === 'unknown') return label('healthUnknown', value);
+        if (key === 'healthy') return label('healthHealthy', value);
+        if (key === 'degraded') return label('healthDegraded', value);
+        if (key === 'running') return label('healthRunning', value);
+        if (key === 'stopped') return label('healthStopped', value);
+        return value;
+    }
+
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
@@ -25,7 +44,7 @@
         });
         const data = await response.json();
         if (!response.ok || !data.success) {
-            throw new Error(data.message || 'Request failed');
+            throw new Error(data.message || label('requestFailed', 'Request failed'));
         }
         return data;
     }
@@ -48,8 +67,8 @@
                     <td>${item.rtspUrl}</td>
                     <td>${item.adapter || 'rtsp'}</td>
                     <td>${item.gateId || '-'}</td>
-                    <td>${item.health}</td>
-                    <td><button data-id="${item.id}" class="delete-camera">Delete</button></td>
+                    <td>${localizeStatus(item.health)}</td>
+                    <td><button data-id="${item.id}" class="delete-camera">${label('labelDelete', 'Delete')}</button></td>
                 </tr>
             `).join('');
         }
@@ -93,7 +112,7 @@
                 <tr>
                     <td>${item.name}</td>
                     <td>${item.direction}</td>
-                    <td><button data-id="${item.id}" class="delete-gate">Delete</button></td>
+                    <td><button data-id="${item.id}" class="delete-gate">${label('labelDelete', 'Delete')}</button></td>
                 </tr>
             `).join('');
         }
@@ -139,13 +158,13 @@
                 <tr>
                     <td>${item.name}</td>
                     <td>${item.version}</td>
-                    <td>${item.health}</td>
+                    <td>${localizeStatus(item.health)}</td>
                     <td>${item.missingRequiredModels && item.missingRequiredModels.length > 0 ? item.missingRequiredModels.join(', ') : '-'}</td>
-                    <td>${item.enabled ? 'Yes' : 'No'}</td>
+                    <td>${item.enabled ? label('labelYes', 'Yes') : label('labelNo', 'No')}</td>
                     <td>
-                        <button class="toggle-component" data-id="${item.id}" data-enabled="${item.enabled ? '1' : '0'}">${item.enabled ? 'Disable' : 'Enable'}</button>
-                        <button class="reload-component" data-id="${item.id}">Reload</button>
-                        <button class="install-models" data-id="${item.id}">Install Model(s)</button>
+                        <button class="toggle-component" data-id="${item.id}" data-enabled="${item.enabled ? '1' : '0'}">${item.enabled ? label('labelDisable', 'Disable') : label('labelEnable', 'Enable')}</button>
+                        <button class="reload-component" data-id="${item.id}">${label('labelReload', 'Reload')}</button>
+                        <button class="install-models" data-id="${item.id}">${label('labelInstallModels', 'Install Model(s)')}</button>
                     </td>
                 </tr>
             `).join('');
@@ -195,7 +214,7 @@
                     <td>${item.trackId}</td>
                     <td>${item.timestamp}</td>
                     <td>${item.label || ''}</td>
-                    <td><button data-id="${item._id}" class="delete-dataset">Delete</button></td>
+                    <td><button data-id="${item._id}" class="delete-dataset">${label('labelDelete', 'Delete')}</button></td>
                 </tr>
             `).join('');
         }

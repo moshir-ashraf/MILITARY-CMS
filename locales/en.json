@@ -15,9 +15,37 @@
     "theme": "Theme",
     "themeToggle": "Toggle theme",
     "save": "Save",
+    "add": "Add",
     "delete": "Delete",
     "enabled": "Enabled",
-    "disabled": "Disabled"
+    "disabled": "Disabled",
+    "yes": "Yes",
+    "no": "No",
+    "name": "Name",
+    "version": "Version",
+    "health": "Health",
+    "actions": "Actions",
+    "action": "Action",
+    "file": "File",
+    "track": "Track",
+    "timestamp": "Timestamp",
+    "label": "Label",
+    "plate": "Plate",
+    "owner": "Owner",
+    "department": "Department",
+    "notes": "Notes",
+    "vehicle": "Vehicle",
+    "entry": "Entry",
+    "exit": "Exit",
+    "durationSeconds": "Duration (s)",
+    "direction": "Direction",
+    "adapter": "Adapter",
+    "gate": "Gate",
+    "rtsp": "RTSP",
+    "back": "Back",
+    "requestFailed": "Request failed"
+    ,
+    "event": "event"
   },
   "login": {
     "title": "Administration Login",
@@ -27,7 +55,9 @@
   },
   "auth": {
     "loginRequired": "Login required",
-    "unauthorized": "You are not allowed to access this page."
+    "unauthorized": "You are not allowed to access this page.",
+    "invalidCredentials": "Invalid credentials.",
+    "awaitingApproval": "Account awaiting approval."
   },
   "dashboard": {
     "camerasOnline": "Cameras Online",
@@ -36,7 +66,13 @@
     "exitsToday": "Vehicle Exits Today",
     "componentStatus": "Component Status",
     "recentAlerts": "Recent Alerts",
-    "recentActivity": "Recent Activity"
+    "recentActivity": "Recent Activity",
+    "peopleEventsToday": "People Events Today",
+    "dependencies": "Dependencies",
+    "ffmpeg": "FFmpeg",
+    "installed": "Installed",
+    "notInstalled": "Not Installed",
+    "executablePath": "Executable Path"
   },
   "cameras": {
     "addTitle": "Add Camera",
@@ -46,17 +82,45 @@
     "adapterSimulated": "Simulated (Fallback)",
     "gatePlaceholder": "Gate ID",
     "descriptionPlaceholder": "Description",
-    "configuredTitle": "Configured Cameras"
+    "configuredTitle": "Configured Cameras",
+    "tableAdapter": "Adapter"
   },
   "gates": {
     "addTitle": "Add Gate",
     "namePlaceholder": "Gate Name",
     "entry": "Entry",
     "exit": "Exit",
-    "configuredTitle": "Configured Gates"
+    "configuredTitle": "Configured Gates",
+    "cameraIdsPlaceholder": "Camera IDs (comma separated)"
+  },
+  "components": {
+    "managerTitle": "Component Manager",
+    "missingModels": "Missing Models",
+    "installModels": "Install Model(s)",
+    "reload": "Reload",
+    "enable": "Enable",
+    "disable": "Disable"
   },
   "dataset": {
     "settingsTitle": "Dataset Collection Settings",
     "imagesTitle": "Collected Images"
+  },
+  "status": {
+    "notFoundTitle": "Not Found",
+    "notFoundMessage": "The requested page was not found.",
+    "serverErrorTitle": "Server Error",
+    "serverErrorMessage": "Unexpected server error.",
+    "statusPrefix": "Status"
+  },
+  "health": {
+    "online": "Online",
+    "offline": "Offline",
+    "disabled": "Disabled",
+    "unknown": "Unknown",
+    "healthy": "Healthy",
+    "degraded": "Degraded",
+    "modelNotInstalled": "Model Not Installed",
+    "running": "Running",
+    "stopped": "Stopped"
   }
 }

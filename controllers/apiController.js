@@ -34,7 +34,10 @@ async function getDashboardStats(req, res) {
         streamWorkers: c.streamIngestionService.getStatus(),
         rtspWorkers: c.rtspAdapterService && c.rtspAdapterService.getStatus
             ? c.rtspAdapterService.getStatus()
-            : []
+            : [],
+        dependencies: c.rtspAdapterService && c.rtspAdapterService.getRuntimeInfo
+            ? c.rtspAdapterService.getRuntimeInfo()
+            : { ffmpegExecutable: '', ffmpegAvailable: false }
     });
 }
 

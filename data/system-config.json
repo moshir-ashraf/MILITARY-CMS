@@ -3,12 +3,155 @@
     "datasetCollectionEnabled": false,
     "datasetLimit": 1500,
     "cameraHealthIntervalMs": 15000,
-    "installedModels": [],
+    "streamFrameIntervalMs": 1200,
+    "installedModels": [
+      "yolo11n-coco"
+    ],
+    "autoInstallModels": false,
+    "ffmpegPath": "C:\\Users\\m.danial\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffmpeg.exe",
     "visionService": {
       "endpoint": "",
       "timeoutMs": 2500
     }
   },
-  "cameras": [],
-  "gates": []
+  "cameras": [
+    {
+      "id": "cam-back-inside-1",
+      "name": "Backgate Inside 1",
+      "rtspUrl": "rtsp://admin:Admin%4012@192.168.2.183",
+      "gateId": "backgate-exit",
+      "enabled": true,
+      "description": "Backgate camera from inside",
+      "adapter": "rtsp"
+    },
+    {
+      "id": "cam-back-inside-2",
+      "name": "Backgate Inside 2",
+      "rtspUrl": "rtsp://admin:Admin%4012@192.168.2.234",
+      "gateId": "backgate-exit",
+      "enabled": true,
+      "description": "Backgate camera from inside",
+      "adapter": "rtsp"
+    },
+    {
+      "id": "cam-back-outside-1",
+      "name": "Backgate Outside 1",
+      "rtspUrl": "rtsp://admin:Admin%4012@192.168.2.123",
+      "gateId": "backgate-entry",
+      "enabled": true,
+      "description": "Backgate camera from outside",
+      "adapter": "rtsp"
+    },
+    {
+      "id": "cam-back-outside-2",
+      "name": "Backgate Outside 2",
+      "rtspUrl": "rtsp://admin:Admin%4012@192.168.2.26",
+      "gateId": "backgate-entry",
+      "enabled": true,
+      "description": "Backgate camera from outside",
+      "adapter": "rtsp"
+    },
+    {
+      "id": "cam-front-inside-1",
+      "name": "Frontgate Inside 1",
+      "rtspUrl": "rtsp://admin:Admin%4012@192.168.2.42",
+      "gateId": "frontgate-exit",
+      "enabled": true,
+      "description": "Frontgate camera from inside",
+      "adapter": "rtsp"
+    },
+    {
+      "id": "cam-front-inside-2",
+      "name": "Frontgate Inside 2",
+      "rtspUrl": "rtsp://admin:Admin%4012@192.168.2.13",
+      "gateId": "frontgate-exit",
+      "enabled": true,
+      "description": "Frontgate camera from inside",
+      "adapter": "rtsp"
+    },
+    {
+      "id": "cam-front-outside-1",
+      "name": "Frontgate Outside 1",
+      "rtspUrl": "rtsp://admin:Admin%4012@192.168.2.5",
+      "gateId": "frontgate-entry",
+      "enabled": true,
+      "description": "Frontgate camera from outside",
+      "adapter": "rtsp"
+    },
+    {
+      "id": "cam-front-outside-2",
+      "name": "Frontgate Outside 2",
+      "rtspUrl": "rtsp://admin:Admin%4012@192.168.2.43",
+      "gateId": "frontgate-entry",
+      "enabled": true,
+      "description": "Frontgate camera from outside",
+      "adapter": "rtsp"
+    }
+  ],
+  "gates": [
+    {
+      "id": "backgate-entry",
+      "name": "Backgate Entry",
+      "direction": "entry",
+      "crossingLine": {
+        "x1": 0.2,
+        "y1": 0.5,
+        "x2": 0.8,
+        "y2": 0.5
+      },
+      "detectionSettings": {},
+      "cameraIds": [
+        "cam-back-outside-1",
+        "cam-back-outside-2"
+      ]
+    },
+    {
+      "id": "backgate-exit",
+      "name": "Backgate Exit",
+      "direction": "exit",
+      "crossingLine": {
+        "x1": 0.2,
+        "y1": 0.5,
+        "x2": 0.8,
+        "y2": 0.5
+      },
+      "detectionSettings": {},
+      "cameraIds": [
+        "cam-back-inside-1",
+        "cam-back-inside-2"
+      ]
+    },
+    {
+      "id": "frontgate-entry",
+      "name": "Frontgate Entry",
+      "direction": "entry",
+      "crossingLine": {
+        "x1": 0.2,
+        "y1": 0.5,
+        "x2": 0.8,
+        "y2": 0.5
+      },
+      "detectionSettings": {},
+      "cameraIds": [
+        "cam-front-outside-1",
+        "cam-front-outside-2"
+      ]
+    },
+    {
+      "id": "frontgate-exit",
+      "name": "Frontgate Exit",
+      "direction": "exit",
+      "crossingLine": {
+        "x1": 0.2,
+        "y1": 0.5,
+        "x2": 0.8,
+        "y2": 0.5
+      },
+      "detectionSettings": {},
+      "cameraIds": [
+        "cam-front-inside-1",
+        "cam-front-inside-2"
+      ]
+    }
+  ]
 }

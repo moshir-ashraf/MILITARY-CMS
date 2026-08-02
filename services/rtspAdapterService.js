@@ -1,4 +1,6 @@
 const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
 
 // RTSP Adapter service: spawns ffmpeg per camera and emits frames on the event bus.
 // Requires ffmpeg to be installed and available on PATH.
@@ -7,11 +9,14 @@ const { spawn } = require('child_process');
 // restarts ffmpeg on errors with exponential backoff.
 
 class RtspAdapterService {
-  constructor({ eventBus, logger, cameraManager }) {
+  constructor({ eventBus, logger, cameraManager, config }) {
     this.eventBus = eventBus;
     this.logger = logger;
     this.cameraManager = cameraManager;
+    this.config = config;
     this.processes = new Map(); // cameraId -> { proc, restarting, backoff }
+    this.ffmpegUnavailable = false;
+    this.ffmpegExecutable = this.resolveFfmpegExecutable();
   }
 
   async initialize() {
@@ -43,16 +48,35 @@ class RtspAdapterService {
     // -an no audio, -sn no subtitles
     // -r sets output frame rate
     // -f mjpeg provides a multipart/x-mixed-replace like stream of JPEGs
-    return ['-rtsp_transport', 'tcp', '-i', rtspUrl, '-an', '-sn', '-r', String(fps), '-vf', 'scale=640:-1', '-f', 'mjpeg', 'pipe:1'];
+    return ['-hide_banner', '-loglevel', 'warning', '-nostats', '-rtsp_transport', 'tcp', '-i', rtspUrl, '-an', '-sn', '-r', String(fps), '-vf', 'scale=640:-1', '-f', 'mjpeg', 'pipe:1'];
+  }
+
+  resolveFfmpegExecutable() {
+    const configured = this.config && this.config.getSystem && this.config.getSystem().ffmpegPath
+      ? String(this.config.getSystem().ffmpegPath).trim()
+      : '';
+    if (configured && fs.existsSync(configured)) {
+      return configured;
+    }
+    if (process.platform === 'win32') {
+      const wingetLink = path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'WinGet', 'Links', 'ffmpeg.exe');
+      if (fs.existsSync(wingetLink)) {
+        return wingetLink;
+      }
+    }
+    return 'ffmpeg';
   }
 
   startCamera(camera) {
     const cameraId = String(camera.id);
+    if (this.ffmpegUnavailable === true) return Promise.resolve();
     if ((camera.adapter || 'rtsp') !== 'rtsp') return Promise.resolve();
     if (this.processes.has(cameraId)) return Promise.resolve();
     const container = { cameraId, restarting: false, backoff: 1000, proc: null };
     this.processes.set(cameraId, container);
-    this._spawnLoop(container, camera).catch((err) => this.logger.error('rtsp spawn loop failed', { cameraId, error: err.message }));
+    return this._spawnLoop(container, camera).catch((err) => {
+      this.logger.error('rtsp spawn loop failed', { cameraId, error: err.message });
+    });
   }
 
   async _spawnLoop(container, camera) {
@@ -62,6 +86,12 @@ class RtspAdapterService {
         // if _spawnOnce resolves, break loop
         break;
       } catch (err) {
+        if (err && String(err.message || '').includes('ENOENT')) {
+          this.ffmpegUnavailable = true;
+          this.logger.error('ffmpeg not found on PATH; RTSP adapter disabled', {});
+          this.processes.delete(container.cameraId);
+          break;
+        }
         this.logger.warn('ffmpeg process ended unexpectedly', { cameraId: container.cameraId, error: err.message });
         container.restarting = true;
         await this._delay(container.backoff);
@@ -73,7 +103,7 @@ class RtspAdapterService {
   _spawnOnce(container, camera) {
     return new Promise((resolve, reject) => {
       const args = this.ffmpegArgsFor(camera.rtspUrl, 1);
-      const proc = spawn('ffmpeg', args, { env: process.env });
+      const proc = spawn(this.ffmpegExecutable, args, { env: process.env });
       container.proc = proc;
       container.restarting = false;
       container.backoff = 1000;
@@ -106,9 +136,15 @@ class RtspAdapterService {
       });
 
       proc.stderr.on('data', (d) => {
-        // ffmpeg writes logs to stderr; capture initial lines for diagnostics
         const txt = String(d || '').trim();
-        if (txt) this.logger.info('ffmpeg', { cameraId: container.cameraId, line: txt.split(/\r?\n/)[0] });
+        if (!txt) {
+          return;
+        }
+        const line = txt.split(/\r?\n/)[0];
+        const lower = line.toLowerCase();
+        if (lower.includes('error') || lower.includes('failed') || lower.includes('unable')) {
+          this.logger.warn('ffmpeg', { cameraId: container.cameraId, line });
+        }
       });
 
       proc.on('exit', (code, signal) => {
@@ -155,8 +191,16 @@ class RtspAdapterService {
       cameraId: entry.cameraId,
       running: !!(entry.proc && entry.proc.pid),
       restarting: entry.restarting === true,
-      backoffMs: entry.backoff
+      backoffMs: entry.backoff,
+      ffmpegExecutable: this.ffmpegExecutable
     }));
+  }
+
+  getRuntimeInfo() {
+    return {
+      ffmpegExecutable: this.ffmpegExecutable,
+      ffmpegAvailable: this.ffmpegUnavailable !== true
+    };
   }
 }
 
