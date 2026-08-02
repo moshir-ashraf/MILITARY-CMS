@@ -1,0 +1,628 @@
+{"timestamp":"2026-08-02T16:04:17.574Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:04:17.677Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-2","state":"Online"}}
+{"timestamp":"2026-08-02T16:04:17.738Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-outside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:04:17.788Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-outside-2","state":"Online"}}
+{"timestamp":"2026-08-02T16:04:17.856Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-inside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:04:20.453Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-inside-2","state":"Offline"}}
+{"timestamp":"2026-08-02T16:04:20.475Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-outside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:04:20.486Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-outside-2","state":"Online"}}
+{"timestamp":"2026-08-02T16:04:20.492Z","level":"INFO","message":"Gate manager initialized","details":null}
+{"timestamp":"2026-08-02T16:04:20.516Z","level":"INFO","message":"Vision service client initialized with remote endpoint","details":{"endpoint":"http://127.0.0.1:8088","modelPath":"C:\\CMS\\models\\yolo11n.pt"}}
+{"timestamp":"2026-08-02T16:04:20.551Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-inside-1","pid":13464}}
+{"timestamp":"2026-08-02T16:04:20.589Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-inside-2","pid":7736}}
+{"timestamp":"2026-08-02T16:04:20.620Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-outside-1","pid":5724}}
+{"timestamp":"2026-08-02T16:04:20.645Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-outside-2","pid":6548}}
+{"timestamp":"2026-08-02T16:04:20.780Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-inside-1","pid":17108}}
+{"timestamp":"2026-08-02T16:04:20.827Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-inside-2","pid":10004}}
+{"timestamp":"2026-08-02T16:04:20.863Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-outside-1","pid":1988}}
+{"timestamp":"2026-08-02T16:04:20.959Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-outside-2","pid":11196}}
+{"timestamp":"2026-08-02T16:04:22.502Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:22.618Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:22.842Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:23.028Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:23.348Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:23.388Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:23.699Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:24.202Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:24.623Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:24.844Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:25.027Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:25.422Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:26.160Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:26.711Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:27.284Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:28.207Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:29.654Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:30.197Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:30.901Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:31.856Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:36.289Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:37.383Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:37.983Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:38.841Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:39.627Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:40.770Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:42.566Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:43.471Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:44.437Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:45.357Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:45.883Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:46.883Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:47.932Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:49.003Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:49.659Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:50.518Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:51.531Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:52.370Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:53.314Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:53.870Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:54.918Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:55.728Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:56.730Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:57.583Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:58.503Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:04:59.583Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:00.112Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:00.719Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:01.349Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:01.661Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:01.988Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:02.398Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:02.728Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:05.504Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-1","state":"Offline"}}
+{"timestamp":"2026-08-02T16:05:06.481Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:06.879Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:07.960Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:09.663Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:10.924Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:12.356Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:13.162Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:13.898Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:15.028Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:16.250Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:17.183Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:18.107Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:19.178Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:20.059Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:20.821Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:21.554Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:22.103Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:22.622Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:23.012Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:23.564Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:23.925Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:24.103Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:24.529Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:24.874Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:25.175Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:25.558Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:25.943Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:26.246Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:26.653Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:27.051Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:27.291Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:27.525Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:27.696Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:27.877Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:28.203Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:28.372Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:28.456Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:28.559Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:28.899Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:29.079Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:29.524Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:29.876Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:30.256Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:30.613Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:30.986Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:31.223Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:31.512Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:31.716Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:31.905Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:32.215Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:32.502Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:32.657Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:32.976Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:33.109Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:33.370Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:33.585Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:33.741Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:33.896Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:34.041Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:34.128Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:34.305Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:34.418Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:34.653Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:34.814Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:35.072Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:35.181Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:35.354Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:35.631Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:35.803Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:36.093Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:36.260Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:36.475Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:36.708Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:36.886Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:37.066Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:37.326Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:37.503Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:37.631Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:37.870Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:38.052Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:38.209Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:38.419Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:38.592Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:38.785Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:39.040Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:39.218Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:39.353Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:39.514Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:39.602Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:39.749Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:39.853Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:39.968Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:40.126Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:40.277Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:40.802Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-2","state":"Offline"}}
+{"timestamp":"2026-08-02T16:05:40.959Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:41.301Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:41.638Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:41.855Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:42.057Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:42.369Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:42.773Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:42.984Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:43.421Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:43.867Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:44.267Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:44.664Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:45.085Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:45.387Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:46.861Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:47.103Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:47.375Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:47.824Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:48.216Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:48.503Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:48.755Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:49.003Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:49.289Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:49.520Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:49.867Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:50.216Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:50.403Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:50.768Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:51.133Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:51.739Z","level":"WARN","message":"ffmpeg","details":{"cameraId":"cam-front-inside-1","line":"[in#0/rtsp @ 000002ce96cc4940] Failed reading RTSP data: Error number -10054 occurred"}}
+{"timestamp":"2026-08-02T16:05:52.143Z","level":"WARN","message":"ffmpeg","details":{"cameraId":"cam-back-inside-2","line":"[in#0/rtsp @ 0000024a50904700] Failed reading RTSP data: Error number -10054 occurred"}}
+{"timestamp":"2026-08-02T16:05:53.009Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:53.289Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:53.706Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:54.163Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:54.385Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:54.606Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:54.784Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:55.136Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:55.464Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:55.737Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:56.385Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:56.602Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:56.860Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:57.286Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:57.567Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:58.143Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:58.471Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:59.138Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:05:59.610Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:00.129Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:00.661Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:01.107Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:01.522Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:02.016Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:02.470Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:02.950Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:03.427Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:03.982Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:04.322Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:04.602Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:05.615Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:05.900Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:06.274Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:06.633Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:07.019Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:07.411Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:07.784Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:08.219Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:08.697Z","level":"WARN","message":"ffmpeg exited","details":{"cameraId":"cam-front-inside-1","code":0,"signal":null}}
+{"timestamp":"2026-08-02T16:06:08.820Z","level":"WARN","message":"ffmpeg process ended unexpectedly","details":{"cameraId":"cam-front-inside-1","error":"ffmpeg exited code=0 signal=null"}}
+{"timestamp":"2026-08-02T16:06:09.102Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:09.404Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:09.600Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:09.902Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:10.025Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:10.264Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:10.423Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:10.631Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:10.780Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:10.967Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:11.213Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:11.553Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:11.788Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:11.967Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:12.111Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:12.252Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:12.439Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:12.536Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:12.653Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:12.860Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:13.054Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:13.205Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:13.358Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:13.568Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:13.827Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:13.980Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:14.201Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:14.391Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:14.664Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-2","state":"Online"}}
+{"timestamp":"2026-08-02T16:06:14.899Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:06:15.144Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-inside-1","pid":12528}}
+{"timestamp":"2026-08-02T16:06:15.193Z","level":"WARN","message":"ffmpeg exited","details":{"cameraId":"cam-back-inside-2","code":0,"signal":null}}
+{"timestamp":"2026-08-02T16:06:15.416Z","level":"WARN","message":"ffmpeg process ended unexpectedly","details":{"cameraId":"cam-back-inside-2","error":"ffmpeg exited code=0 signal=null"}}
+{"timestamp":"2026-08-02T16:06:15.545Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:15.761Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:16.035Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:16.389Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:16.880Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:17.159Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:17.632Z","level":"WARN","message":"ffmpeg","details":{"cameraId":"cam-front-outside-1","line":"[in#0/rtsp @ 000001f38f1341c0] Failed reading RTSP data: Error number -10054 occurred"}}
+{"timestamp":"2026-08-02T16:06:17.826Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:18.108Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:18.265Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:18.973Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:19.161Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:19.540Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:19.830Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:20.096Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:20.200Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://127.0.0.1:8088"}}
+{"timestamp":"2026-08-02T16:06:20.426Z","level":"WARN","message":"ffmpeg exited","details":{"cameraId":"cam-back-inside-1","code":0,"signal":null}}
+{"timestamp":"2026-08-02T16:06:20.564Z","level":"WARN","message":"ffmpeg process ended unexpectedly","details":{"cameraId":"cam-back-inside-1","error":"ffmpeg exited code=0 signal=null"}}
+{"timestamp":"2026-08-02T16:07:38.211Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:07:38.238Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-2","state":"Online"}}
+{"timestamp":"2026-08-02T16:07:38.268Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-outside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:07:38.283Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-outside-2","state":"Online"}}
+{"timestamp":"2026-08-02T16:07:38.313Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-inside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:07:40.859Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-inside-2","state":"Offline"}}
+{"timestamp":"2026-08-02T16:07:40.881Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-outside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:07:40.900Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-outside-2","state":"Online"}}
+{"timestamp":"2026-08-02T16:07:40.905Z","level":"INFO","message":"Gate manager initialized","details":null}
+{"timestamp":"2026-08-02T16:07:40.922Z","level":"INFO","message":"Vision service client initialized with remote endpoint","details":{"endpoint":"http://localhost:20001","modelPath":"C:\\CMS\\models\\yolo11n.pt"}}
+{"timestamp":"2026-08-02T16:07:40.961Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-inside-1","pid":9780}}
+{"timestamp":"2026-08-02T16:07:40.987Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-inside-2","pid":18108}}
+{"timestamp":"2026-08-02T16:07:41.012Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-outside-1","pid":9996}}
+{"timestamp":"2026-08-02T16:07:41.035Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-outside-2","pid":18116}}
+{"timestamp":"2026-08-02T16:07:41.140Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-inside-1","pid":5184}}
+{"timestamp":"2026-08-02T16:07:41.164Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-inside-2","pid":1540}}
+{"timestamp":"2026-08-02T16:07:41.198Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-outside-1","pid":16492}}
+{"timestamp":"2026-08-02T16:07:41.227Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-outside-2","pid":13704}}
+{"timestamp":"2026-08-02T16:07:43.207Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:43.252Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:43.364Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:43.661Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:43.663Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:43.808Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:44.085Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:44.673Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:45.170Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:45.177Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:45.189Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:45.191Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:45.376Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:45.545Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:46.287Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:47.004Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:47.775Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:48.481Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:49.500Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:50.030Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:50.939Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:51.468Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:52.164Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:53.321Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:53.852Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:54.741Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:55.508Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:56.339Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:56.905Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:07:58.129Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:01.708Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:02.940Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:04.232Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:04.841Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:05.722Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:13.209Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:15.051Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:15.713Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:16.546Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:17.601Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:18.748Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:19.645Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:20.568Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:21.562Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:22.177Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:23.129Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:24.131Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:25.028Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:25.787Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:26.461Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:27.169Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:27.732Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:28.582Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-outside-1","state":"Offline"}}
+{"timestamp":"2026-08-02T16:08:32.385Z","level":"WARN","message":"ffmpeg","details":{"cameraId":"cam-front-inside-1","line":"[in#0/rtsp @ 000001b903024d40] Failed reading RTSP data: Error number -10054 occurred"}}
+{"timestamp":"2026-08-02T16:08:33.977Z","level":"WARN","message":"ffmpeg exited","details":{"cameraId":"cam-front-inside-1","code":0,"signal":null}}
+{"timestamp":"2026-08-02T16:08:35.002Z","level":"WARN","message":"ffmpeg process ended unexpectedly","details":{"cameraId":"cam-front-inside-1","error":"ffmpeg exited code=0 signal=null"}}
+{"timestamp":"2026-08-02T16:08:35.830Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:36.534Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:37.407Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:38.466Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:39.235Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:39.863Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:40.594Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:41.503Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:42.539Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:43.584Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:44.814Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:45.974Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:46.606Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:47.364Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:48.029Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:48.417Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:48.923Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:49.348Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:49.608Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:49.872Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:50.059Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:50.216Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:50.407Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:50.642Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:50.823Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:51.057Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:51.130Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:51.293Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:51.456Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:51.614Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:51.782Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:51.915Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:52.183Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-1","state":"Offline"}}
+{"timestamp":"2026-08-02T16:08:52.395Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-inside-1","state":"Offline"}}
+{"timestamp":"2026-08-02T16:08:52.658Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-inside-1","pid":15808}}
+{"timestamp":"2026-08-02T16:08:54.899Z","level":"WARN","message":"ffmpeg","details":{"cameraId":"cam-front-outside-2","line":"[in#0/rtsp @ 00000256a45650c0] Failed reading RTSP data: Error number -10054 occurred"}}
+{"timestamp":"2026-08-02T16:08:55.843Z","level":"WARN","message":"ffmpeg exited","details":{"cameraId":"cam-front-outside-2","code":0,"signal":null}}
+{"timestamp":"2026-08-02T16:08:57.053Z","level":"WARN","message":"ffmpeg process ended unexpectedly","details":{"cameraId":"cam-front-outside-2","error":"ffmpeg exited code=0 signal=null"}}
+{"timestamp":"2026-08-02T16:08:57.806Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:58.496Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:08:59.473Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:00.330Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:01.388Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:02.179Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:02.951Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:03.437Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:04.304Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:05.127Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:05.426Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:06.302Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:06.821Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:07.462Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:07.872Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:08.445Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:08.585Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:08.847Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:08.976Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:09.523Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:09.841Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:10.215Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:10.379Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:10.727Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:10.815Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:10.922Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:11.160Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:11.420Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:11.560Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:11.804Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:12.014Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:12.265Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:12.479Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:12.719Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:12.849Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:13.120Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:13.458Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:13.702Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:13.958Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:14.237Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:14.505Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:14.659Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:14.904Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:15.077Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:15.324Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:15.538Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:15.704Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:15.859Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:16.108Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:16.316Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:16.505Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:16.755Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:16.939Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:17.649Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-outside-2","pid":7124}}
+{"timestamp":"2026-08-02T16:09:21.341Z","level":"WARN","message":"ffmpeg exited","details":{"cameraId":"cam-back-inside-2","code":0,"signal":null}}
+{"timestamp":"2026-08-02T16:09:22.108Z","level":"WARN","message":"ffmpeg process ended unexpectedly","details":{"cameraId":"cam-back-inside-2","error":"ffmpeg exited code=0 signal=null"}}
+{"timestamp":"2026-08-02T16:09:22.657Z","level":"WARN","message":"ffmpeg exited","details":{"cameraId":"cam-back-inside-1","code":0,"signal":null}}
+{"timestamp":"2026-08-02T16:09:23.370Z","level":"WARN","message":"ffmpeg process ended unexpectedly","details":{"cameraId":"cam-back-inside-1","error":"ffmpeg exited code=0 signal=null"}}
+{"timestamp":"2026-08-02T16:09:24.367Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:24.813Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:25.550Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-outside-1","state":"Online"}}
+{"timestamp":"2026-08-02T16:09:26.136Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:26.603Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:26.983Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:27.553Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:28.141Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:29.014Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:29.507Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:29.939Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:30.996Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:31.625Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:31.916Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:32.299Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:33.030Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:33.732Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-outside-1","state":"Offline"}}
+{"timestamp":"2026-08-02T16:09:34.541Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-inside-2","state":"Offline"}}
+{"timestamp":"2026-08-02T16:09:34.971Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-outside-2","state":"Offline"}}
+{"timestamp":"2026-08-02T16:09:36.665Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-inside-2","pid":7744}}
+{"timestamp":"2026-08-02T16:09:37.612Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-back-inside-1","pid":17704}}
+{"timestamp":"2026-08-02T16:09:38.036Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:38.421Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:38.765Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:39.111Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:39.411Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:39.947Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:40.631Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:40.869Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:41.082Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:41.546Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:41.930Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:42.330Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:42.691Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:43.031Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:43.315Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:43.812Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:44.262Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:44.529Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:44.848Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:45.012Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:45.332Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:45.517Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:45.783Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:46.082Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:46.302Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:46.563Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:46.929Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:47.164Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:47.850Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:48.119Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:48.357Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:48.984Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:49.493Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:50.242Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:50.945Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:51.645Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:52.163Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:52.598Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:53.165Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:53.764Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:54.348Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:54.600Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:54.879Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:55.259Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:55.763Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:56.248Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:56.691Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:57.138Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:57.607Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:57.895Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:58.174Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:58.816Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:59.146Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:09:59.898Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:00.641Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:01.793Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:02.278Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:03.181Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:04.557Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:04.571Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:04.580Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:04.591Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:06.864Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:07.843Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-front-outside-2","state":"Offline"}}
+{"timestamp":"2026-08-02T16:10:08.519Z","level":"WARN","message":"Camera state changed","details":{"cameraId":"cam-back-outside-1","state":"Offline"}}
+{"timestamp":"2026-08-02T16:10:16.459Z","level":"WARN","message":"ffmpeg exited","details":{"cameraId":"cam-front-inside-1","code":0,"signal":null}}
+{"timestamp":"2026-08-02T16:10:16.991Z","level":"WARN","message":"ffmpeg process ended unexpectedly","details":{"cameraId":"cam-front-inside-1","error":"ffmpeg exited code=0 signal=null"}}
+{"timestamp":"2026-08-02T16:10:17.304Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:17.794Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:18.392Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:18.805Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:19.203Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:19.458Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:19.702Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:19.922Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:20.329Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:20.536Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:20.787Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:21.156Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:21.501Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:21.555Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:21.755Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:21.874Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:22.205Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:22.478Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:22.824Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:23.039Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:23.455Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:23.684Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:23.945Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:24.460Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:24.621Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:24.785Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:25.282Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:25.608Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:25.835Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:26.036Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:26.241Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:26.986Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:27.401Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:27.583Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:27.751Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:27.970Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:28.134Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:28.692Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:29.184Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:29.535Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:29.673Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:29.974Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:30.286Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:30.806Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:30.972Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:31.232Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:31.496Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:31.784Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:31.970Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:32.224Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:32.734Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:33.406Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:33.575Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:33.790Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:33.975Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:34.499Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:34.800Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:35.151Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:35.304Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:35.490Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:35.812Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:36.055Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:36.325Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:37.395Z","level":"INFO","message":"ffmpeg started","details":{"cameraId":"cam-front-inside-1","pid":14788}}
+{"timestamp":"2026-08-02T16:10:37.414Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:37.537Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:37.971Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:38.537Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:39.023Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:39.348Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:39.587Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:39.867Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:40.019Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:40.699Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:40.931Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:41.118Z","level":"WARN","message":"Remote vision endpoint unavailable, falling back locally","details":{"error":"fetch failed","endpoint":"http://localhost:20001"}}
+{"timestamp":"2026-08-02T16:10:41.366Z","level":"WARN","message":"ffmpeg","details":{"cameraId":"cam-front-outside-1","line":"[in#0/rtsp @ 000002662e615640] Failed reading RTSP data: Error number -10054 occurred"}}
+{"timestamp":"2026-08-02T16:10:41.589Z","level":"WARN","message":"ffmpeg","details":{"cameraId":"cam-back-outside-1","line":"[in#0/rtsp @ 0000021ccac05480] Failed reading RTSP data: Error number -10054 occurred"}}
+{"timestamp":"2026-08-02T16:10:42.502Z","level":"WARN","message":"Remote config refresh failed","details":{"error":"fetch failed"}}
+{"timestamp":"2026-08-02T16:10:43.050Z","level":"WARN","message":"Worker event bridge failed","details":{"eventName":"camera.stream.started","error":"fetch failed"}}
+{"timestamp":"2026-08-02T16:10:43.880Z","level":"WARN","message":"Worker event bridge failed","details":{"eventName":"camera.stream.started","error":"fetch failed"}}

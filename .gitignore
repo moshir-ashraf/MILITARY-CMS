@@ -14,3 +14,4 @@ scripts/qr_codes/*
 vision-service/.venv/
 vision-service/__pycache__/
 vision-service/*.pyc
+.vscode/*

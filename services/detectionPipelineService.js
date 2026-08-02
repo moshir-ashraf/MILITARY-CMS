@@ -29,6 +29,12 @@ class DetectionPipelineService {
         });
     }
 
+    scopedTrackId(cameraId, trackId) {
+        const safeCameraId = String(cameraId || 'camera').trim() || 'camera';
+        const safeTrackId = String(trackId || '').trim() || `track-${Date.now()}`;
+        return `${safeCameraId}:${safeTrackId}`;
+    }
+
     _centroidFromBBox(bbox) {
         const cx = (bbox.x1 + bbox.x2) / 2;
         const cy = (bbox.y1 + bbox.y2) / 2;

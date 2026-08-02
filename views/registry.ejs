@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>" dir="<%= dir %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= t('common.registry') %> - <%= appName %></title>
+    <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
+    <link rel="stylesheet" href="/public/css/admin-shell.css">
+</head>
+<body data-page="registry"
+      data-label-delete="<%= t('common.delete') %>"
+      data-request-failed="<%= t('common.requestFailed') %>">
+<header class="topbar">
+    <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
+    <nav>
+        <a href="/dashboard"><%= t('common.dashboard') %></a>
+        <a href="/cameras"><%= t('common.cameras') %></a>
+        <a href="/gates"><%= t('common.gates') %></a>
+        <a href="/components"><%= t('common.components') %></a>
+        <a href="/dataset"><%= t('common.dataset') %></a>
+        <a href="/registry"><%= t('common.registry') %></a>
+        <a href="/history"><%= t('common.history') %></a>
+    </nav>
+    <div class="topbar-actions">
+        <select onchange="AppUi.changeLocale(this.value)" title="<%= t('common.language') %>">
+            <% supportedLocales.forEach((code) => { %>
+                <option value="<%= code %>" <%= locale === code ? 'selected' : '' %>><%= code.toUpperCase() %></option>
+            <% }) %>
+        </select>
+        <button type="button" onclick="AppUi.toggleTheme()" title="<%= t('common.themeToggle') %>">◐</button>
+        <form method="post" action="/logout"><button type="submit"><%= t('common.logout') %></button></form>
+    </div>
+</header>
+<main class="page">
+    <section class="card">
+        <div class="section-head">
+            <h2><%= t('registry.title') %></h2>
+        </div>
+        <p class="hero-copy"><%= t('registry.copy') %></p>
+        <form id="registry-form" class="settings-grid">
+            <label>
+                <span><%= t('common.plate') %></span>
+                <input name="plate" placeholder="<%= t('common.plate') %>">
+            </label>
+            <label>
+                <span><%= t('common.owner') %></span>
+                <input name="owner" placeholder="<%= t('common.owner') %>">
+            </label>
+            <label>
+                <span><%= t('common.department') %></span>
+                <input name="department" placeholder="<%= t('common.department') %>">
+            </label>
+            <label>
+                <span><%= t('common.track') %></span>
+                <input name="trackIds" placeholder="<%= t('registry.trackIdsPlaceholder') %>">
+            </label>
+            <label style="grid-column: 1 / -1; display: grid; gap: 8px;">
+                <span><%= t('common.notes') %></span>
+                <textarea name="notes" rows="3" placeholder="<%= t('common.notes') %>"></textarea>
+            </label>
+            <div class="settings-actions">
+                <button type="submit"><%= t('common.add') %></button>
+            </div>
+        </form>
+    </section>
+    <section class="card">
+        <h2><%= t('registry.title') %></h2>
+        <table>
+            <thead><tr><th><%= t('common.plate') %></th><th><%= t('common.owner') %></th><th><%= t('common.department') %></th><th><%= t('common.track') %></th><th><%= t('common.file') %></th><th><%= t('common.action') %></th></tr></thead>
+            <tbody id="registry-rows"></tbody>
+        </table>
+    </section>
+</main>
+<script src="/public/js/admin-shell.js"></script>
+</body>
+</html>

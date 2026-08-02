@@ -15,7 +15,14 @@ const RtspAdapterService = require('../services/rtspAdapterService');
 const DetectionPipelineService = require('../services/detectionPipelineService');
 const LocalVisionServiceHost = require('../services/localVisionServiceHost');
 
-async function bootstrap({ rootPath }) {
+async function bootstrap({
+    rootPath,
+    enableLocalVisionServiceHost = true,
+    enableRtspAdapter = true,
+    enableSimulatedIngestion = true,
+    enableHealthPolling = true,
+    visionServiceEndpoint = ''
+}) {
     const eventBus = new EventBus();
     const logger = new LoggingService({
         logFilePath: path.join(rootPath, 'data', 'logs', 'application.log')
@@ -24,6 +31,15 @@ async function bootstrap({ rootPath }) {
         configFilePath: path.join(rootPath, 'data', 'system-config.json')
     });
     await config.initialize();
+    const configuredVisionEndpoint = String(visionServiceEndpoint || process.env.VISION_SERVICE_ENDPOINT || '').trim();
+    if (configuredVisionEndpoint && config.getSystem().visionService.endpoint !== configuredVisionEndpoint) {
+        await config.updateSystem({
+            visionService: {
+                ...config.getSystem().visionService,
+                endpoint: configuredVisionEndpoint
+            }
+        });
+    }
 
     const storage = new StorageService({
         rootPath: path.join(rootPath, 'data')
@@ -41,7 +57,8 @@ async function bootstrap({ rootPath }) {
     const cameraManager = new CameraManager({
         eventBus,
         logger,
-        config
+        config,
+        enableHealthPolling
     });
 
     const gateManager = new GateManager({
@@ -50,18 +67,20 @@ async function bootstrap({ rootPath }) {
         config
     });
 
-    const localVisionServiceHost = new LocalVisionServiceHost({
-        logger,
-        rootPath,
-        config
-    });
+    const localVisionServiceHost = enableLocalVisionServiceHost
+        ? new LocalVisionServiceHost({
+            logger,
+            rootPath,
+            config
+        })
+        : null;
 
     const visionServiceClient = new VisionServiceClient({
         eventBus,
         logger,
         config,
         componentManager,
-        endpoint: localVisionServiceHost.endpoint
+        endpoint: localVisionServiceHost ? localVisionServiceHost.endpoint : ''
     });
 
     const alertManager = new AlertManager({
@@ -96,7 +115,9 @@ async function bootstrap({ rootPath }) {
         config
     });
 
-    await localVisionServiceHost.initialize();
+    if (localVisionServiceHost) {
+        await localVisionServiceHost.initialize();
+    }
 
     const detectionPipelineService = new DetectionPipelineService({
         eventBus,
@@ -113,9 +134,12 @@ async function bootstrap({ rootPath }) {
     await analyticsService.initialize();
     await datasetCollectionService.initialize();
     // Initialize RTSP adapter (preferred real ingestion)
-    await rtspAdapterService.initialize();
-    // Keep fallback simulated stream ingestion for offline/testing scenarios
-    await streamIngestionService.initialize();
+    if (enableRtspAdapter) {
+        await rtspAdapterService.initialize();
+    }
+    if (enableSimulatedIngestion) {
+        await streamIngestionService.initialize();
+    }
     await detectionPipelineService.initialize();
 
     return {
@@ -132,7 +156,7 @@ async function bootstrap({ rootPath }) {
         analyticsService,
         datasetCollectionService,
         streamIngestionService,
-        rtspAdapterService,
+        rtspAdapterService: enableRtspAdapter ? rtspAdapterService : null,
         detectionPipelineService
     };
 }

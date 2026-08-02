@@ -24,6 +24,7 @@
     "name": "الاسم",
     "version": "الإصدار",
     "health": "الحالة",
+    "confidence": "الثقة",
     "actions": "إجراءات",
     "action": "إجراء",
     "file": "الملف",
@@ -66,7 +67,6 @@
     "componentStatus": "حالة المكوّنات",
     "recentAlerts": "آخر التنبيهات",
     "recentActivity": "آخر الحركة",
-    "visionModel": "نموذج الرؤية",
     "peopleEventsToday": "أحداث الأشخاص اليوم",
     "dependencies": "الاعتماديات",
     "ffmpeg": "FFmpeg",
@@ -79,7 +79,16 @@
     "liveStatus": "مباشر",
     "noActivity": "لا توجد حركة مسجلة بعد.",
     "noAlerts": "لا توجد تنبيهات جديدة.",
-    "alert": "تنبيه"
+    "alert": "تنبيه",
+    "serviceIndexTitle": "فهرس الخدمات",
+    "serviceIndexCopy": "افتح صفحات الخدمات لإجراء فحص سريع للحالة.",
+    "appService": "التطبيق الرئيسي",
+    "workerService": "العامل",
+    "visionService": "الرؤية",
+    "systemReady": "النظام جاهز",
+    "systemReadyCopy": "الخدمات التشغيلية متاحة ولوحة التحكم تستجيب.",
+    "criticalServices": "الخدمات الحرجة",
+    "activitySummary": "ملخص النشاط"
   },
   "cameras": {
     "addTitle": "إضافة كاميرا",
@@ -90,7 +99,8 @@
     "gatePlaceholder": "معرف البوابة",
     "descriptionPlaceholder": "الوصف",
     "configuredTitle": "الكاميرات المهيأة",
-    "tableAdapter": "المحوّل"
+    "tableAdapter": "المحوّل",
+    "tableStream": "البث"
   },
   "gates": {
     "addTitle": "إضافة بوابة",
@@ -120,6 +130,17 @@
     "matchThreshold": "عتبة المطابقة",
     "fuseScore": "دمج الدرجة"
   },
+  "registry": {
+    "title": "سجل المركبات",
+    "copy": "سجّل المركبات المعروفة واربط معرّفات التتبع الخاصة بها حتى يمكن مطابقة الزيارات القادمة تلقائياً.",
+    "trackIdsPlaceholder": "معرّفات التتبع، مفصولة بفواصل"
+  },
+  "history": {
+    "title": "سجل زيارات المركبات",
+    "copy": "راجع زيارات المركبات المرتبطة، والصور المصغرة، والبوابات، والمدة.",
+    "enteredAt": "وقت الدخول",
+    "exitedAt": "وقت الخروج"
+  },
   "dataset": {
     "settingsTitle": "إعدادات جمع البيانات",
     "imagesTitle": "الصور المجمعة"
@@ -130,6 +151,22 @@
     "serverErrorTitle": "خطأ في الخادم",
     "serverErrorMessage": "حدث خطأ غير متوقع في الخادم.",
     "statusPrefix": "الحالة"
+  },
+  "services": {
+    "title": "فهرس الخدمات",
+    "intro": "فحوصات المتصفح لكل خدمة داخل النظام.",
+    "quietCopy": "هذه الصفحات تبقى بسيطة وواضحة مع عرض الحالة وآخر السجلات.",
+    "quickLinks": "روابط سريعة",
+    "recentLogs": "آخر السجلات",
+    "uiApp": "التطبيق",
+    "worker": "العامل",
+    "vision": "الرؤية",
+    "appStatus": "حالة التطبيق",
+    "workerStatus": "حالة العامل",
+    "visionStatus": "حالة الرؤية",
+    "running": "قيد التشغيل",
+    "configured": "مُهيأ",
+    "offlineFriendly": "متوافق مع الوضع المحلي"
   },
   "health": {
     "online": "متصل",

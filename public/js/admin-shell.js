@@ -43,10 +43,11 @@
             ...(options || {})
         });
         const data = await response.json();
-        if (!response.ok || !data.success) {
+        const successValue = data && typeof data.success === 'object' ? data.success.status : data && data.success;
+        if (!response.ok || successValue !== true) {
             throw new Error(data.message || label('requestFailed', 'Request failed'));
         }
-        return data;
+        return data && Object.prototype.hasOwnProperty.call(data, 'data') ? data.data : data;
     }
 
     function on(pageName, handler) {
@@ -66,6 +67,7 @@
                     <td>${item.name}</td>
                     <td>${item.rtspUrl}</td>
                     <td>${item.adapter || 'rtsp'}</td>
+                    <td>${localizeStatus(item.streamState)}</td>
                     <td>${item.gateId || '-'}</td>
                     <td>${localizeStatus(item.health)}</td>
                     <td><button data-id="${item.id}" class="delete-camera">${label('labelDelete', 'Delete')}</button></td>
@@ -99,7 +101,7 @@
             await load();
         });
 
-        load().catch(console.error);
+        load().catch(() => {});
     });
 
     on('gates', () => {
@@ -148,7 +150,7 @@
             await load();
         });
 
-        load().catch(console.error);
+        load().catch(() => {});
     });
 
     on('components', () => {
@@ -236,7 +238,84 @@
             }
         });
 
-        load().catch(console.error);
+        load().catch(() => {});
+    });
+
+    on('registry', () => {
+        const form = document.getElementById('registry-form');
+        const rows = document.getElementById('registry-rows');
+
+        async function load() {
+            const data = await request('/api/vehicle-registry');
+            rows.innerHTML = data.items.map((item) => `
+                <tr>
+                    <td>${item.plate || '-'}</td>
+                    <td>${item.owner || '-'}</td>
+                    <td>${item.department || '-'}</td>
+                    <td>${Array.isArray(item.trackIds) && item.trackIds.length ? item.trackIds.join(', ') : '-'}</td>
+                    <td>${Array.isArray(item.images) ? item.images.length : 0}</td>
+                    <td><button data-id="${item._id}" class="delete-vehicle">${label('labelDelete', 'Delete')}</button></td>
+                </tr>
+            `).join('');
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            await request('/api/vehicle-registry', {
+                method: 'POST',
+                body: JSON.stringify({
+                    plate: form.plate.value.trim(),
+                    owner: form.owner.value.trim(),
+                    department: form.department.value.trim(),
+                    notes: form.notes.value.trim(),
+                    trackIds: form.trackIds.value.split(',').map((value) => value.trim()).filter(Boolean)
+                })
+            });
+            form.reset();
+            await load();
+        });
+
+        rows.addEventListener('click', async (event) => {
+            const button = event.target.closest('.delete-vehicle');
+            if (!button) {
+                return;
+            }
+            await request(`/api/vehicle-registry/${encodeURIComponent(button.dataset.id)}`, { method: 'DELETE' });
+            await load();
+        });
+
+        load().catch(() => {});
+    });
+
+    on('history', () => {
+        const rows = document.getElementById('visit-rows');
+
+        async function load() {
+            const data = await request('/api/vehicle-visits?limit=100');
+            rows.innerHTML = data.items.map((item) => {
+                const thumbnailPath = String(item.exitThumbnailPath || item.entryThumbnailPath || '').trim();
+                const thumbnailName = thumbnailPath ? thumbnailPath.split(/[\\/]/).pop() : '';
+                const thumbnailCell = thumbnailName
+                    ? `<a href="/api/thumbnails/vehicles/${encodeURIComponent(thumbnailName)}" target="_blank" rel="noreferrer">${thumbnailName}</a>`
+                    : '-';
+                return `
+                    <tr>
+                        <td>${item.vehicleId || '-'}</td>
+                        <td>${item.registryPlate || '-'}</td>
+                        <td>${item.registryOwner || '-'}</td>
+                        <td>${item.enteredAt || '-'}</td>
+                        <td>${item.exitedAt || '-'}</td>
+                        <td>${Number(item.durationSeconds || 0)}</td>
+                        <td>${item.entryGateId || '-'}</td>
+                        <td>${item.exitGateId || '-'}</td>
+                        <td>${item.confidence != null ? Number(item.confidence).toFixed(2) : '-'}</td>
+                        <td>${thumbnailCell}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        load().catch(() => {});
     });
 
     on('dataset', () => {
@@ -269,7 +348,7 @@
             request('/api/system').then((data) => {
                 settingsForm.datasetCollectionEnabled.checked = data.system.datasetCollectionEnabled === true;
                 settingsForm.datasetLimit.value = String(data.system.datasetLimit || 1500);
-            }).catch(console.error);
+            }).catch(() => {});
         });
 
         rows.addEventListener('click', async (event) => {
@@ -281,7 +360,7 @@
             await load();
         });
 
-        load().catch(console.error);
+        load().catch(() => {});
     });
 
     on('dashboard', () => {
@@ -289,7 +368,7 @@
             await request('/api/dashboard/stats');
         };
         setInterval(() => {
-            refresh().catch(console.error);
+            refresh().catch(() => {});
         }, 10000);
     });
 })();

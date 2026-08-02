@@ -29,15 +29,27 @@ class LoggingService {
         };
         const line = JSON.stringify(payload);
         fs.appendFileSync(this.logFilePath, `${line}\n`, 'utf8');
-        if (level === 'ERROR') {
-            console.error(line);
-            return;
+    }
+
+    readRecentEntries(limit = 20) {
+        try {
+            const raw = fs.readFileSync(this.logFilePath, 'utf8');
+            const lines = raw.trim().split(/\r?\n/).filter(Boolean);
+            return lines.slice(Math.max(lines.length - Math.max(1, Number(limit) || 20), 0)).map((line) => {
+                try {
+                    return JSON.parse(line);
+                } catch {
+                    return {
+                        timestamp: '',
+                        level: 'INFO',
+                        message: line,
+                        details: null
+                    };
+                }
+            });
+        } catch {
+            return [];
         }
-        if (level === 'WARN') {
-            console.warn(line);
-            return;
-        }
-        console.log(line);
     }
 }
 

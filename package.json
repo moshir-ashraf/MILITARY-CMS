@@ -7,7 +7,10 @@
   "type": "commonjs",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js",
+    "start": "node scripts/start-all.js",
+    "start:ui": "node scripts/start-ui.js",
+    "start:vision": "node scripts/start-vision.js",
+    "start:worker": "node scripts/start-worker.js",
     "setup": "node scripts/setup.js",
     "test": "echo \"No tests configured\""
   },

@@ -104,6 +104,12 @@ class StreamIngestionService {
         this.workers.delete(cameraId);
         this.eventBus.publish('camera.stream.stopped', { cameraId });
     }
+
+    stopAll() {
+        for (const cameraId of Array.from(this.workers.keys())) {
+            this.stopWorker(cameraId);
+        }
+    }
 }
 
 module.exports = StreamIngestionService;

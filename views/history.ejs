@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>" dir="<%= dir %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= t('common.history') %> - <%= appName %></title>
+    <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
+    <link rel="stylesheet" href="/public/css/admin-shell.css">
+</head>
+<body data-page="history"
+      data-request-failed="<%= t('common.requestFailed') %>">
+<header class="topbar">
+    <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
+    <nav>
+        <a href="/dashboard"><%= t('common.dashboard') %></a>
+        <a href="/cameras"><%= t('common.cameras') %></a>
+        <a href="/gates"><%= t('common.gates') %></a>
+        <a href="/components"><%= t('common.components') %></a>
+        <a href="/dataset"><%= t('common.dataset') %></a>
+        <a href="/registry"><%= t('common.registry') %></a>
+        <a href="/history"><%= t('common.history') %></a>
+    </nav>
+    <div class="topbar-actions">
+        <select onchange="AppUi.changeLocale(this.value)" title="<%= t('common.language') %>">
+            <% supportedLocales.forEach((code) => { %>
+                <option value="<%= code %>" <%= locale === code ? 'selected' : '' %>><%= code.toUpperCase() %></option>
+            <% }) %>
+        </select>
+        <button type="button" onclick="AppUi.toggleTheme()" title="<%= t('common.themeToggle') %>">◐</button>
+        <form method="post" action="/logout"><button type="submit"><%= t('common.logout') %></button></form>
+    </div>
+</header>
+<main class="page">
+    <section class="card">
+        <div class="section-head">
+            <h2><%= t('history.title') %></h2>
+        </div>
+        <p class="hero-copy"><%= t('history.copy') %></p>
+        <table>
+            <thead><tr><th><%= t('common.track') %></th><th><%= t('common.plate') %></th><th><%= t('common.owner') %></th><th><%= t('history.enteredAt') %></th><th><%= t('history.exitedAt') %></th><th><%= t('common.durationSeconds') %></th><th><%= t('common.entry') %></th><th><%= t('common.exit') %></th><th><%= t('common.confidence') %></th><th><%= t('common.file') %></th></tr></thead>
+            <tbody id="visit-rows"></tbody>
+        </table>
+    </section>
+</main>
+<script src="/public/js/admin-shell.js"></script>
+</body>
+</html>

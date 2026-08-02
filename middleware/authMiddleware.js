@@ -1,5 +1,8 @@
 function requireAuth(req, res, next) {
     const loginRequiredMessage = req.t ? req.t('auth.loginRequired') : 'Login required';
+    if ((req.originalUrl || '').startsWith('/api/internal/')) {
+        return next();
+    }
     if (!req.session || !req.session.account) {
         if (req.path.startsWith('/api/')) {
             return res.status(401).json({ success: false, message: loginRequiredMessage });
@@ -13,6 +16,9 @@ function requireRole(role) {
     return (req, res, next) => {
         const loginRequiredMessage = req.t ? req.t('auth.loginRequired') : 'Login required';
         const unauthorizedMessage = req.t ? req.t('auth.unauthorized') : 'Unauthorized';
+        if ((req.originalUrl || '').startsWith('/api/internal/')) {
+            return next();
+        }
         if (!req.session || !req.session.account) {
             if (req.path.startsWith('/api/')) {
                 return res.status(401).json({ success: false, message: loginRequiredMessage });

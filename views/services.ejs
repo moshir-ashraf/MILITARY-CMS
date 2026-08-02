@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>" dir="<%= dir %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Index - <%= appName %></title>
+    <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
+    <link rel="stylesheet" href="/public/css/admin-shell.css">
+</head>
+<body data-page="services" data-request-failed="<%= t('common.requestFailed') %>">
+<%
+function localizeHealth(value) {
+    if (value === 'Online') return t('health.online');
+    if (value === 'Offline') return t('health.offline');
+    if (value === 'Disabled') return t('health.disabled');
+    if (value === 'Unknown') return t('health.unknown');
+    if (value === 'Healthy') return t('health.healthy');
+    if (value === 'Degraded') return t('health.degraded');
+    if (value === 'Model Not Installed') return t('health.modelNotInstalled');
+    if (value === 'Running') return t('health.running');
+    if (value === 'Stopped') return t('health.stopped');
+    return value;
+}
+%>
+<header class="topbar">
+    <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
+    <nav>
+        <a href="/dashboard"><%= t('common.dashboard') %></a>
+        <a href="/services">Service Index</a>
+        <a href="/cameras"><%= t('common.cameras') %></a>
+        <a href="/components"><%= t('common.components') %></a>
+    </nav>
+    <div class="topbar-actions">
+        <select onchange="AppUi.changeLocale(this.value)" title="<%= t('common.language') %>">
+            <% supportedLocales.forEach((code) => { %>
+                <option value="<%= code %>" <%= locale === code ? 'selected' : '' %>><%= code.toUpperCase() %></option>
+            <% }) %>
+        </select>
+        <button type="button" onclick="AppUi.toggleTheme()" title="<%= t('common.themeToggle') %>">◐</button>
+        <form method="post" action="/logout"><button type="submit"><%= t('common.logout') %></button></form>
+    </div>
+</header>
+<main class="page">
+    <section class="hero-card">
+        <div>
+            <p class="eyebrow"><%= t('services.title') %></p>
+            <h2><%= t('services.intro') %></h2>
+            <p class="hero-copy"><%= t('services.quietCopy') %></p>
+        </div>
+        <div class="hero-badge"><%= t('services.offlineFriendly') %></div>
+    </section>
+
+    <section class="card service-index">
+        <div class="section-head">
+            <h3><%= t('services.quickLinks') %></h3>
+        </div>
+        <div class="service-links">
+            <a class="service-link" href="<%= serviceLinks.appUrl %>"><%= t('services.uiApp') %></a>
+            <% if (serviceLinks.workerUrl) { %><a class="service-link" href="<%= serviceLinks.workerUrl %>"><%= t('services.worker') %></a><% } %>
+            <% if (serviceLinks.visionUrl) { %><a class="service-link" href="<%= serviceLinks.visionUrl %>"><%= t('services.vision') %></a><% } %>
+        </div>
+    </section>
+
+    <section class="card-grid">
+        <article class="card stat-card">
+            <h3><%= t('services.appStatus') %></h3>
+            <p class="stat-value"><%= localizeHealth(appStatus.health) %></p>
+            <p class="hero-copy"><%= appStatus.details %></p>
+        </article>
+        <article class="card stat-card">
+            <h3><%= t('services.workerStatus') %></h3>
+            <p class="stat-value"><%= localizeHealth(workerStatus.health) %></p>
+            <p class="hero-copy"><%= workerStatus.details %></p>
+        </article>
+        <article class="card stat-card">
+            <h3><%= t('services.visionStatus') %></h3>
+            <p class="stat-value"><%= localizeHealth(visionStatus.health) %></p>
+            <p class="hero-copy"><%= visionStatus.details %></p>
+        </article>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+            <h3><%= t('services.recentLogs') %></h3>
+            <span class="pill"><%= logs.length %></span>
+        </div>
+        <% if (logs.length) { %>
+            <ul class="log-list">
+                <% logs.forEach((entry) => { %>
+                    <li>
+                        <span class="log-level"><%= entry.level || 'INFO' %></span>
+                        <strong><%= entry.message || '' %></strong>
+                        <span class="hero-copy"><%= entry.timestamp || '' %><%= entry.details ? ' · ' + JSON.stringify(entry.details) : '' %></span>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p class="empty-state">No recent logs are available yet.</p>
+        <% } %>
+    </section>
+</main>
+<script src="/public/js/admin-shell.js"></script>
+</body>
+</html>

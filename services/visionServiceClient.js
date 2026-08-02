@@ -23,8 +23,16 @@ class VisionServiceClient {
     async initialize() {
         this.modelPath = await this.resolveModelPath();
         this.resolvePythonCommand();
+        const configuredEndpoint = this.getConfiguredEndpoint();
 
-        if (await this.canUseLocalModel()) {
+        if (configuredEndpoint) {
+            this.mode = 'remote-yolo';
+            this.health = 'Healthy';
+            this.logger.info('Vision service client initialized with remote endpoint', {
+                endpoint: configuredEndpoint,
+                modelPath: this.modelPath
+            });
+        } else if (await this.canUseLocalModel()) {
             this.mode = 'local-yolo';
             this.health = 'Healthy';
             this.logger.info('Vision service client initialized with local YOLO', {
@@ -57,7 +65,7 @@ class VisionServiceClient {
             modelId: this.modelId,
             modelPath: this.modelPath,
             pythonCommand: this.pythonCommand,
-            ready: this.mode === 'local-yolo'
+            ready: this.mode === 'local-yolo' || this.mode === 'remote-yolo'
         };
     }
 
@@ -120,7 +128,7 @@ class VisionServiceClient {
 
     getConfiguredEndpoint() {
         if (this.endpoint) {
-            return this.endpoint.replace(/\/$/, '');
+            return this.normalizeEndpoint(this.endpoint);
         }
         const configured = this.config && this.config.getSystem && this.config.getSystem().visionService
             ? String(this.config.getSystem().visionService.endpoint || '').trim()
@@ -128,7 +136,23 @@ class VisionServiceClient {
         if (!configured) {
             return '';
         }
-        return configured.replace(/\/$/, '');
+        return this.normalizeEndpoint(configured);
+    }
+
+    normalizeEndpoint(value) {
+        const candidate = String(value || '').trim().replace(/\/$/, '');
+        if (!candidate) {
+            return '';
+        }
+        if (/^https?:\/\//i.test(candidate)) {
+            return candidate;
+        }
+        return `http://${candidate}`;
+    }
+
+    isRemoteOnlyMode() {
+        const configured = this.getConfiguredEndpoint();
+        return !!configured;
     }
 
     async analyzeViaEndpoint(endpoint, frame) {
@@ -175,6 +199,15 @@ class VisionServiceClient {
             : '';
         if (configured) {
             this.pythonCommand = configured;
+            this.pythonArgs = [];
+            return;
+        }
+
+        const venvPython = process.platform === 'win32'
+            ? path.join(process.cwd(), 'vision-service', '.venv', 'Scripts', 'python.exe')
+            : path.join(process.cwd(), 'vision-service', '.venv', 'bin', 'python');
+        if (require('fs').existsSync(venvPython)) {
+            this.pythonCommand = venvPython;
             this.pythonArgs = [];
             return;
         }
@@ -230,8 +263,25 @@ class VisionServiceClient {
             const child = spawn(this.pythonCommand, [...this.pythonArgs, this.scriptPath], {
                 stdio: ['pipe', 'pipe', 'pipe']
             });
+            let settled = false;
             let stdout = '';
             let stderr = '';
+
+            const fail = (error) => {
+                if (settled) {
+                    return;
+                }
+                settled = true;
+                reject(error);
+            };
+
+            const succeed = (result) => {
+                if (settled) {
+                    return;
+                }
+                settled = true;
+                resolve(result);
+            };
 
             child.stdout.on('data', (chunk) => {
                 stdout += chunk.toString('utf8');
@@ -241,17 +291,21 @@ class VisionServiceClient {
                 stderr += chunk.toString('utf8');
             });
 
-            child.on('error', reject);
+            child.stdin.on('error', (error) => {
+                fail(new Error(stderr.trim() || error.message || 'Python detector stdin failed'));
+            });
+
+            child.on('error', fail);
 
             child.on('close', (code) => {
                 if (code !== 0) {
-                    reject(new Error(stderr.trim() || `YOLO detector exited with code ${code}`));
+                    fail(new Error(stderr.trim() || `YOLO detector exited with code ${code}`));
                     return;
                 }
                 try {
-                    resolve(JSON.parse(stdout || '{}'));
+                    succeed(JSON.parse(stdout || '{}'));
                 } catch (error) {
-                    reject(new Error(`YOLO detector returned invalid JSON: ${error.message}`));
+                    fail(new Error(`YOLO detector returned invalid JSON: ${error.message}`));
                 }
             });
 

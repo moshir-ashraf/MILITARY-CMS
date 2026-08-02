@@ -84,8 +84,15 @@ class StorageEngine {
     const fullPath = this.pathFor(model);
     const raw = await fs.readFile(fullPath, "utf8");
     try {
-      return JSON.parse(raw || "[]");
+      const normalized = String(raw || "")
+        .replace(/\u0000/g, "")
+        .trim();
+      return JSON.parse(normalized || "[]");
     } catch (error) {
+      if (model === "vehicleInsideModel") {
+        await this.writeUnlocked(model, []);
+        return [];
+      }
       throw new Error(`Failed parsing ${model} (${fullPath}): ${error.message}`);
     }
   }

@@ -15,10 +15,13 @@ function createPageRoutes() {
     router.post('/logout', requireAuth, pageController.logout);
 
     router.get('/dashboard', requireAuth, pageController.dashboard);
+    router.get('/services', requireAuth, pageController.servicesPage);
     router.get('/cameras', requireAuth, pageController.camerasPage);
     router.get('/gates', requireAuth, pageController.gatesPage);
     router.get('/components', requireAuth, pageController.componentsPage);
     router.get('/dataset', requireAuth, pageController.datasetPage);
+    router.get('/registry', requireAuth, pageController.registryPage);
+    router.get('/history', requireAuth, pageController.historyPage);
     return router;
 }
 

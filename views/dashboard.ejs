@@ -32,6 +32,8 @@ const visionState = vision || { health: 'Unknown', mode: 'fallback', modelId: 'y
         <a href="/gates"><%= t('common.gates') %></a>
         <a href="/components"><%= t('common.components') %></a>
         <a href="/dataset"><%= t('common.dataset') %></a>
+        <a href="/registry"><%= t('common.registry') %></a>
+        <a href="/history"><%= t('common.history') %></a>
     </nav>
     <div class="topbar-actions">
         <select onchange="AppUi.changeLocale(this.value)" title="<%= t('common.language') %>">
@@ -50,7 +52,20 @@ const visionState = vision || { health: 'Unknown', mode: 'fallback', modelId: 'y
             <h2><%= t('dashboard.operatorSummary') %></h2>
             <p class="hero-copy"><%= t('dashboard.operatorSummaryCopy') %></p>
         </div>
-        <div class="hero-badge"><%= t('dashboard.liveStatus') %></div>
+        <div class="hero-badge"><%= t('dashboard.systemReady') %></div>
+    </section>
+
+    <section class="card service-index">
+        <div class="section-head">
+            <h3><%= t('dashboard.serviceIndexTitle') %></h3>
+            <span class="pill"><%= t('services.offlineFriendly') %></span>
+        </div>
+        <p class="hero-copy"><%= t('dashboard.serviceIndexCopy') %></p>
+        <div class="service-links">
+            <a class="service-link" href="<%= serviceLinks.servicesUrl %>"><%= t('dashboard.appService') %></a>
+            <% if (serviceLinks.workerUrl) { %><a class="service-link" href="<%= serviceLinks.workerUrl %>"><%= t('dashboard.workerService') %></a><% } %>
+            <% if (serviceLinks.visionUrl) { %><a class="service-link" href="<%= serviceLinks.visionUrl %>"><%= t('dashboard.visionService') %></a><% } %>
+        </div>
     </section>
 
     <section class="card-grid">
@@ -71,16 +86,16 @@ const visionState = vision || { health: 'Unknown', mode: 'fallback', modelId: 'y
             <p class="stat-value"><%= stats.vehicleExitsToday %></p>
         </article>
         <article class="card stat-card">
-            <h3><%= t('dashboard.visionModel') %></h3>
-            <p class="stat-value"><%= visionState.ready ? 'YOLO' : 'Fallback' %></p>
-            <p class="hero-copy"><%= visionState.modelId %> · <%= visionState.mode %></p>
+            <h3><%= t('dashboard.systemReady') %></h3>
+            <p class="stat-value"><%= visionState.ready ? t('health.healthy') : t('health.degraded') %></p>
+            <p class="hero-copy"><%= t('dashboard.systemReadyCopy') %></p>
         </article>
     </section>
 
     <section class="content-grid">
         <article class="card">
             <div class="section-head">
-                <h3><%= t('dashboard.recentActivity') %></h3>
+                <h3><%= t('dashboard.activitySummary') %></h3>
                 <span class="pill"><%= movementItems.length %></span>
             </div>
             <% if (movementItems.length) { %>

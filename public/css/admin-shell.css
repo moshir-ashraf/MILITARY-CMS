@@ -1,24 +1,29 @@
 :root {
     --bg: #07111f;
-    --surface: #101b2d;
-    --surface-border: #203047;
+    --bg-accent: #0f2542;
+    --surface: rgba(16, 27, 45, 0.84);
+    --surface-border: rgba(112, 141, 176, 0.18);
     --text: #eef4ff;
-    --accent: #6ee7f9;
-    --accent-strong: #3b82f6;
-    --input: #0d1728;
+    --accent: #7ce7f6;
+    --accent-strong: #4f8cff;
+    --accent-warm: #f59e0b;
+    --input: rgba(13, 23, 40, 0.92);
     --input-border: #314766;
-    --muted: #8ba0bc;
+    --muted: #9bb0ca;
     --shell-width: min(1280px, calc(100vw - 40px));
     --control-width: 8.5rem;
+    --shadow-lg: 0 24px 60px rgba(2, 10, 24, 0.35);
 }
 
 :root[data-theme="light"] {
-    --bg: #f5f8ff;
-    --surface: #ffffff;
-    --surface-border: #d7e0eb;
+    --bg: #f4f7fb;
+    --bg-accent: #dbe7f8;
+    --surface: rgba(255, 255, 255, 0.9);
+    --surface-border: rgba(66, 91, 125, 0.12);
     --text: #142033;
     --accent: #0f766e;
     --accent-strong: #2563eb;
+    --accent-warm: #c2410c;
     --input: #ffffff;
     --input-border: #c9d6e5;
     --muted: #5f6f86;
@@ -26,11 +31,25 @@
 
 body {
     margin: 0;
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, black 20%) 100%);
+    font-family: "Aptos", "Segoe UI", "Trebuchet MS", sans-serif;
+    background:
+        radial-gradient(circle at top left, color-mix(in srgb, var(--bg-accent) 38%, transparent) 0, transparent 28%),
+        radial-gradient(circle at top right, color-mix(in srgb, var(--accent-strong) 16%, transparent) 0, transparent 24%),
+        linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 78%, black 22%) 100%);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3), transparent 90%);
 }
 
 a {
@@ -43,10 +62,11 @@ a {
     grid-template-columns: minmax(180px, 1.2fr) minmax(0, 2fr) auto;
     align-items: center;
     padding: 14px 20px;
-    background: color-mix(in srgb, var(--surface) 92%, white 8%);
+    background: color-mix(in srgb, var(--surface) 88%, white 12%);
     border-bottom: 1px solid var(--surface-border);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-lg);
     gap: 16px;
+    backdrop-filter: blur(16px);
 }
 
 .topbar nav {
@@ -128,11 +148,14 @@ button {
 
 .hero-card,
 .card {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--surface-border);
-    border-radius: 14px;
-    padding: 16px 18px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(16px);
+    overflow: hidden;
 }
 
 .hero-card {
@@ -140,6 +163,26 @@ button {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-card::after,
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(124, 231, 246, 0.08), transparent 40%, rgba(79, 140, 255, 0.05));
+    opacity: 0.9;
+}
+
+.hero-card > *,
+.card > * {
+    position: relative;
+    z-index: 1;
 }
 
 .eyebrow {
@@ -163,7 +206,7 @@ button {
     padding: 6px 10px;
     border-radius: 999px;
     font-size: 0.88rem;
-    background: color-mix(in srgb, var(--accent-strong) 18%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-strong) 20%, transparent), color-mix(in srgb, var(--accent) 10%, transparent));
     color: var(--accent);
     white-space: nowrap;
 }
@@ -180,6 +223,56 @@ button {
 
 .content-grid {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.service-index {
+    display: grid;
+    gap: 12px;
+}
+
+.service-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-strong) 24%, transparent), color-mix(in srgb, var(--accent) 10%, transparent));
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent-strong) 30%, transparent);
+}
+
+.log-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.log-list li {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 86%, var(--accent-strong) 8%), color-mix(in srgb, var(--surface) 92%, black 8%));
+    border: 1px solid var(--surface-border);
+    display: grid;
+    gap: 4px;
+}
+
+.log-level {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background: color-mix(in srgb, var(--accent-strong) 20%, transparent);
+    color: var(--accent);
 }
 
 .settings-grid {
@@ -291,8 +384,52 @@ input, select, button {
     color: var(--text);
 }
 
+textarea {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--input-border);
+    background: var(--input);
+    color: var(--text);
+    min-height: 92px;
+    resize: vertical;
+}
+
 button {
     cursor: pointer;
+    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover,
+.service-link:hover,
+.topbar nav a:hover {
+    transform: translateY(-1px);
+}
+
+button:hover {
+    border-color: color-mix(in srgb, var(--accent-strong) 50%, var(--input-border));
+    box-shadow: 0 10px 20px rgba(15, 118, 110, 0.12);
+}
+
+.topbar nav a {
+    padding: 6px 0;
+    position: relative;
+}
+
+.topbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms ease;
+}
+
+.topbar nav a:hover::after {
+    transform: scaleX(1);
 }
 
 .stack {

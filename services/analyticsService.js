@@ -25,6 +25,7 @@ class AnalyticsService {
         }
         const direction = String(payload.direction || 'entry').toLowerCase();
         const nowIso = new Date().toISOString();
+        const registryMatch = await this.resolveVehicleRegistryMatch(payload);
         const event = await this.storage.create('vehicleEventModel', {
             vehicleId: String(payload.vehicleId || '').trim() || `vehicle-${Date.now()}`,
             gateId: String(payload.gateId || '').trim(),
@@ -32,6 +33,11 @@ class AnalyticsService {
             direction,
             confidence: Number(payload.confidence || 0),
             thumbnailPath: String(payload.thumbnailPath || '').trim(),
+            registryId: registryMatch ? registryMatch._id : '',
+            registryPlate: registryMatch ? registryMatch.plate : '',
+            registryOwner: registryMatch ? registryMatch.owner : '',
+            registryDepartment: registryMatch ? registryMatch.department : '',
+            registryMatchReason: registryMatch ? registryMatch.matchReason : '',
             timestamp: nowIso
         });
 
@@ -43,7 +49,12 @@ class AnalyticsService {
                     enteredAt: nowIso,
                     gateId: event.gateId,
                     cameraId: event.cameraId,
-                    confidence: event.confidence
+                    confidence: event.confidence,
+                    thumbnailPath: event.thumbnailPath,
+                    registryId: event.registryId,
+                    registryPlate: event.registryPlate,
+                    registryOwner: event.registryOwner,
+                    registryDepartment: event.registryDepartment
                 });
             }
         }
@@ -53,11 +64,20 @@ class AnalyticsService {
             if (inside) {
                 await this.storage.create('vehicleVisitModel', {
                     vehicleId: event.vehicleId,
+                    registryId: inside.registryId || event.registryId || '',
+                    registryPlate: inside.registryPlate || event.registryPlate || '',
+                    registryOwner: inside.registryOwner || event.registryOwner || '',
+                    registryDepartment: inside.registryDepartment || event.registryDepartment || '',
                     enteredAt: inside.enteredAt,
                     exitedAt: nowIso,
                     durationSeconds: Math.max(0, Math.floor((new Date(nowIso) - new Date(inside.enteredAt)) / 1000)),
                     entryGateId: inside.gateId,
-                    exitGateId: event.gateId
+                    exitGateId: event.gateId,
+                    entryCameraId: inside.cameraId,
+                    exitCameraId: event.cameraId,
+                    entryThumbnailPath: inside.thumbnailPath || '',
+                    exitThumbnailPath: event.thumbnailPath || inside.thumbnailPath || '',
+                    confidence: Math.max(Number(inside.confidence || 0), Number(event.confidence || 0))
                 });
                 await this.storage.deleteOne('vehicleInsideModel', { vehicleId: event.vehicleId });
             }
@@ -97,9 +117,31 @@ class AnalyticsService {
             owner: String(payload.owner || '').trim(),
             department: String(payload.department || '').trim(),
             notes: String(payload.notes || '').trim(),
+            trackIds: Array.isArray(payload.trackIds)
+                ? payload.trackIds.map((value) => String(value || '').trim()).filter(Boolean)
+                : [],
             images: Array.isArray(payload.images) ? payload.images : []
         });
         return vehicle;
+    }
+
+    async resolveVehicleRegistryMatch(payload) {
+        const vehicleId = String(payload.vehicleId || '').trim();
+        const plate = String(payload.plate || '').trim();
+        const registry = await this.storage.list('vehicleRegistryModel');
+        const directMatch = registry.find((row) => {
+            const trackIds = Array.isArray(row.trackIds) ? row.trackIds : [];
+            return (vehicleId && trackIds.includes(vehicleId)) || (plate && String(row.plate || '').trim().toLowerCase() === plate.toLowerCase());
+        });
+        if (!directMatch) {
+            return null;
+        }
+        return {
+            ...directMatch,
+            matchReason: vehicleId && Array.isArray(directMatch.trackIds) && directMatch.trackIds.includes(vehicleId)
+                ? 'trackId'
+                : 'plate'
+        };
     }
 
     async getDashboardStats() {
@@ -128,14 +170,45 @@ class AnalyticsService {
     }
 
     async listVehicleRegistry() {
-        return this.storage.list('vehicleRegistryModel');
+        const rows = await this.storage.list('vehicleRegistryModel');
+        return rows
+            .map((row) => ({
+                ...row,
+                trackIds: Array.isArray(row.trackIds) ? row.trackIds : [],
+                images: Array.isArray(row.images) ? row.images : []
+            }))
+            .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     }
 
     async listVehicleVisits(limit = 100) {
         const rows = await this.storage.list('vehicleVisitModel');
+        const registry = await this.storage.list('vehicleRegistryModel');
         return rows
             .sort((a, b) => new Date(b.exitedAt || 0) - new Date(a.exitedAt || 0))
-            .slice(0, limit);
+            .slice(0, limit)
+            .map((row) => {
+                const registryMatch = this.matchRegistryRow(registry, row);
+                return {
+                    ...row,
+                    registryId: row.registryId || (registryMatch ? registryMatch._id : ''),
+                    registryPlate: row.registryPlate || (registryMatch ? registryMatch.plate : ''),
+                    registryOwner: row.registryOwner || (registryMatch ? registryMatch.owner : ''),
+                    registryDepartment: row.registryDepartment || (registryMatch ? registryMatch.department : ''),
+                    registryImages: registryMatch ? registryMatch.images || [] : []
+                };
+            });
+    }
+
+    matchRegistryRow(registry, visitRow) {
+        const vehicleId = String(visitRow.vehicleId || '').trim();
+        const direct = registry.find((row) => row._id === visitRow.registryId);
+        if (direct) {
+            return direct;
+        }
+        return registry.find((row) => {
+            const trackIds = Array.isArray(row.trackIds) ? row.trackIds : [];
+            return vehicleId && trackIds.includes(vehicleId);
+        }) || null;
     }
 }
 

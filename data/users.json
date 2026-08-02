@@ -2,7 +2,7 @@
   "users": [
     {
       "username": "admin",
-      "password_hash": "$2b$10$CzPuR3r7RKZYt6D1YVYkO.1jaIYi7wV8UB2XxXyHyk4Xoc2rLhY15",
+      "password_hash": "$2a$10$5ROuSk1EuZpOvVH/OoZI6OIDDC0NBtJVUNKtT80KloiUWZ7rHa4lG",
       "role": "admin",
       "displayName": "Super Admin",
       "approved": true,

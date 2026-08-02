@@ -2,10 +2,11 @@ const net = require('net');
 const mapObject = require('../utils/Mapper');
 
 class CameraManager {
-    constructor({ eventBus, logger, config }) {
+    constructor({ eventBus, logger, config, enableHealthPolling = true }) {
         this.eventBus = eventBus;
         this.logger = logger;
         this.config = config;
+        this.enableHealthPolling = enableHealthPolling !== false;
         this.health = new Map();
         this.streamState = new Map();
         this.timer = null;
@@ -18,6 +19,19 @@ class CameraManager {
         this.eventBus.subscribe('camera.stream.stopped', ({ cameraId }) => {
             this.streamState.set(cameraId, 'Stopped');
         });
+        this.eventBus.subscribe('camera.offline', ({ camera }) => {
+            if (camera && camera.id) {
+                this.health.set(camera.id, 'Offline');
+            }
+        });
+        this.eventBus.subscribe('camera.recovered', ({ camera }) => {
+            if (camera && camera.id) {
+                this.health.set(camera.id, 'Online');
+            }
+        });
+        if (this.enableHealthPolling !== true) {
+            return;
+        }
         await this.refreshHealth();
         const intervalMs = Number(this.config.getSystem().cameraHealthIntervalMs || 15000);
         this.timer = setInterval(() => {
@@ -111,6 +125,13 @@ class CameraManager {
         if (previous !== next) {
             this.eventBus.publish(reachable ? 'camera.recovered' : 'camera.offline', { camera });
             this.logger.warn('Camera state changed', { cameraId: camera.id, state: next });
+        }
+    }
+
+    stop() {
+        if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
         }
     }
 

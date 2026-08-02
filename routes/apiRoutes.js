@@ -8,6 +8,8 @@ function createApiRoutes() {
 
     router.get('/dashboard/stats', apiController.getDashboardStats);
     router.get('/system', apiController.getSystemConfig);
+    router.get('/internal/config', apiController.getInternalConfig);
+    router.post('/internal/events', apiController.ingestInternalEvent);
     router.get('/alerts', apiController.listAlerts);
 
     router.get('/cameras', apiController.listCameras);
@@ -33,7 +35,9 @@ function createApiRoutes() {
 
     router.post('/vehicle-registry', apiController.createVehicleRegistry);
     router.get('/vehicle-registry', apiController.listVehicleRegistry);
+    router.delete('/vehicle-registry/:id', apiController.deleteVehicleRegistry);
     router.get('/vehicle-visits', apiController.listVehicleVisits);
+    router.get('/thumbnails/vehicles/:fileName', apiController.getVehicleThumbnail);
     router.post('/simulate/vehicle-crossing', apiController.simulateVehicleCrossing);
     router.post('/simulate/person-crossing', apiController.simulatePersonCrossing);
     return router;

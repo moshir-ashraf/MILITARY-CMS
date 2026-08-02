@@ -22,6 +22,8 @@
         <a href="/gates"><%= t('common.gates') %></a>
         <a href="/components"><%= t('common.components') %></a>
         <a href="/dataset"><%= t('common.dataset') %></a>
+        <a href="/registry"><%= t('common.registry') %></a>
+        <a href="/history"><%= t('common.history') %></a>
     </nav>
     <div class="topbar-actions">
         <select onchange="AppUi.changeLocale(this.value)" title="<%= t('common.language') %>">
@@ -52,7 +54,7 @@
     <section class="card">
         <h2><%= t('cameras.configuredTitle') %></h2>
         <table>
-            <thead><tr><th><%= t('common.name') %></th><th><%= t('common.rtsp') %></th><th><%= t('cameras.tableAdapter') %></th><th><%= t('common.gate') %></th><th><%= t('common.health') %></th><th><%= t('common.action') %></th></tr></thead>
+            <thead><tr><th><%= t('common.name') %></th><th><%= t('common.rtsp') %></th><th><%= t('cameras.tableAdapter') %></th><th><%= t('cameras.tableStream') %></th><th><%= t('common.gate') %></th><th><%= t('common.health') %></th><th><%= t('common.action') %></th></tr></thead>
             <tbody id="camera-rows"></tbody>
         </table>
     </section>

@@ -40,6 +40,14 @@ class RtspAdapterService {
       this.restartCamera(camera).catch((e) => this.logger.error('restartCamera failed', { cameraId: camera.id, error: e.message }));
     });
     this.eventBus.subscribe('camera.removed', ({ camera }) => this.stopCamera(camera.id));
+    this.eventBus.subscribe('camera.recovered', ({ camera }) => {
+      if (!camera || (camera.adapter || 'rtsp') !== 'rtsp' || camera.enabled === false) {
+        return;
+      }
+      if (!this.processes.has(String(camera.id))) {
+        this.startCamera(camera).catch((e) => this.logger.error('startCamera failed', { cameraId: camera.id, error: e.message }));
+      }
+    });
   }
 
   // Build ffmpeg args to output MJPEG frames to stdout at desired fps
@@ -151,6 +159,10 @@ class RtspAdapterService {
         this.logger.warn('ffmpeg exited', { cameraId: container.cameraId, code, signal });
         container.proc = null;
         this.eventBus.publish('camera.stream.stopped', { cameraId: container.cameraId });
+        if (!this.processes.has(container.cameraId)) {
+          resolve();
+          return;
+        }
         reject(new Error(`ffmpeg exited code=${code} signal=${signal}`));
       });
 
@@ -175,6 +187,12 @@ class RtspAdapterService {
     this.processes.delete(String(cameraId));
     this.eventBus.publish('camera.stream.stopped', { cameraId: String(cameraId) });
     this.logger.info('stopped ffmpeg for camera', { cameraId });
+  }
+
+  stopAll() {
+    for (const cameraId of Array.from(this.processes.keys())) {
+      this.stopCamera(cameraId);
+    }
   }
 
   restartCamera(camera) {

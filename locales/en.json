@@ -24,6 +24,7 @@
     "name": "Name",
     "version": "Version",
     "health": "Health",
+    "confidence": "Confidence",
     "actions": "Actions",
     "action": "Action",
     "file": "File",
@@ -67,7 +68,6 @@
     "componentStatus": "Component Status",
     "recentAlerts": "Recent Alerts",
     "recentActivity": "Recent Activity",
-    "visionModel": "Vision Model",
     "peopleEventsToday": "People Events Today",
     "dependencies": "Dependencies",
     "ffmpeg": "FFmpeg",
@@ -80,7 +80,16 @@
     "liveStatus": "Live",
     "noActivity": "No movement recorded yet.",
     "noAlerts": "No new alerts.",
-    "alert": "Alert"
+    "alert": "Alert",
+    "serviceIndexTitle": "Service Index",
+    "serviceIndexCopy": "Open service pages for a quick health check.",
+    "appService": "Main App",
+    "workerService": "Worker",
+    "visionService": "Vision",
+    "systemReady": "System Ready",
+    "systemReadyCopy": "Operational services are reachable and the dashboard is responding.",
+    "criticalServices": "Critical Services",
+    "activitySummary": "Activity Summary"
   },
   "cameras": {
     "addTitle": "Add Camera",
@@ -91,7 +100,8 @@
     "gatePlaceholder": "Gate ID",
     "descriptionPlaceholder": "Description",
     "configuredTitle": "Configured Cameras",
-    "tableAdapter": "Adapter"
+    "tableAdapter": "Adapter",
+    "tableStream": "Stream"
   },
   "gates": {
     "addTitle": "Add Gate",
@@ -121,6 +131,17 @@
     "matchThreshold": "Match Threshold",
     "fuseScore": "Fuse Score"
   },
+  "registry": {
+    "title": "Vehicle Registry",
+    "copy": "Register known vehicles and optionally link their detection track IDs so future visits can be matched automatically.",
+    "trackIdsPlaceholder": "Track IDs, comma separated"
+  },
+  "history": {
+    "title": "Vehicle Visit History",
+    "copy": "Review the linked vehicle visits, thumbnails, gate crossings, and durations.",
+    "enteredAt": "Entered At",
+    "exitedAt": "Exited At"
+  },
   "dataset": {
     "settingsTitle": "Dataset Collection Settings",
     "imagesTitle": "Collected Images"
@@ -131,6 +152,22 @@
     "serverErrorTitle": "Server Error",
     "serverErrorMessage": "Unexpected server error.",
     "statusPrefix": "Status"
+  },
+  "services": {
+    "title": "Service Index",
+    "intro": "Browser checks for each service in the system.",
+    "quietCopy": "These pages stay simple and readable while still showing health and recent logs.",
+    "quickLinks": "Quick Links",
+    "recentLogs": "Recent Logs",
+    "uiApp": "UI App",
+    "worker": "Worker",
+    "vision": "Vision",
+    "appStatus": "UI App Status",
+    "workerStatus": "Worker Status",
+    "visionStatus": "Vision Status",
+    "running": "Running",
+    "configured": "Configured",
+    "offlineFriendly": "Offline-friendly"
   },
   "health": {
     "online": "Online",

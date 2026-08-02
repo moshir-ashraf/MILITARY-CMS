@@ -16,8 +16,10 @@ class LocalVisionServiceHost {
         const servicePath = path.join(this.rootPath, 'vision-service', 'server.py');
         const healthPath = path.join(this.rootPath, 'vision-service', '.vision-service-running');
         const settings = this.config.getSystem().visionService || {};
+        const configuredHost = String(process.env.VISION_HOST || '').trim();
+        const configuredPort = String(process.env.VISION_PORT || '').trim();
 
-        this.endpoint = String(settings.endpoint || '').trim() || 'http://127.0.0.1:8088';
+        this.endpoint = String(settings.endpoint || '').trim() || (configuredHost && configuredPort ? `http://${configuredHost}:${configuredPort}` : '');
         if (String(settings.endpoint || '').trim()) {
             this.ready = true;
             this.logger.info('Vision service endpoint already configured', { endpoint: this.endpoint });
@@ -37,7 +39,9 @@ class LocalVisionServiceHost {
             return;
         }
 
-        const args = command.kind === 'uv'
+        const args = command.kind === 'venv'
+            ? [servicePath]
+            : command.kind === 'uv'
             ? ['run', 'python', servicePath]
             : command.kind === 'py'
                 ? ['-3', servicePath]
@@ -47,8 +51,8 @@ class LocalVisionServiceHost {
             cwd: this.rootPath,
             env: {
                 ...process.env,
-                VISION_HOST: '127.0.0.1',
-                VISION_PORT: '8088',
+                VISION_HOST: configuredHost || '127.0.0.1',
+                VISION_PORT: configuredPort || '8088',
                 VISION_MODEL_PATH: path.join(this.rootPath, 'models', 'yolo11n.pt'),
                 VISION_TRACKER_PATH: path.join(this.rootPath, 'models', 'bytetrack.yaml')
             },
@@ -90,6 +94,22 @@ class LocalVisionServiceHost {
     }
 
     async resolveLauncherCommand() {
+        const configured = this.config.getSystem().visionService && this.config.getSystem().visionService.pythonPath
+            ? String(this.config.getSystem().visionService.pythonPath).trim()
+            : '';
+        if (configured) {
+            return { executable: configured, kind: 'python' };
+        }
+
+        const venvPython = process.platform === 'win32'
+            ? path.join(this.rootPath, 'vision-service', '.venv', 'Scripts', 'python.exe')
+            : path.join(this.rootPath, 'vision-service', '.venv', 'bin', 'python');
+        try {
+            await fs.access(venvPython);
+            return { executable: venvPython, kind: 'venv' };
+        } catch {
+        }
+
         if (await this.commandExists('uv')) {
             return { executable: 'uv', kind: 'uv' };
         }
