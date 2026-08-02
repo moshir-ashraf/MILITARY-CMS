@@ -264,18 +264,39 @@ class VisionServiceClient {
             trackId: String(item.trackId || `veh-${frame.cameraId}-${index}`),
             confidence: Number(item.confidence || 0),
             isParked: item.isParked === true,
-            bbox: item.bbox || null,
+            bbox: this.normalizeBBox(item.bbox),
+            thumbnailBase64: typeof item.thumbnailBase64 === 'string' ? item.thumbnailBase64 : '',
             thumbnailPath: ''
         })) : [];
 
         const people = Array.isArray(result && result.people) ? result.people.map((item, index) => ({
             trackId: String(item.trackId || `person-${frame.cameraId}-${index}`),
             confidence: Number(item.confidence || 0),
-            bbox: item.bbox || null,
-            datasetImageBase64: ''
+            bbox: this.normalizeBBox(item.bbox),
+            datasetImageBase64: typeof item.datasetImageBase64 === 'string' ? item.datasetImageBase64 : ''
         })) : [];
 
         return { vehicles, people };
+    }
+
+    normalizeBBox(input) {
+        if (!input || typeof input !== 'object') {
+            return null;
+        }
+        const x1 = Number(input.x1);
+        const y1 = Number(input.y1);
+        const x2 = Number(input.x2);
+        const y2 = Number(input.y2);
+        if (![x1, y1, x2, y2].every((value) => Number.isFinite(value))) {
+            return null;
+        }
+        const clamp = (value) => Math.max(0, Math.min(1, value));
+        return {
+            x1: clamp(x1),
+            y1: clamp(y1),
+            x2: clamp(x2),
+            y2: clamp(y2)
+        };
     }
 }
 
