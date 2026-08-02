@@ -14,6 +14,18 @@ PORT = int(os.environ.get('VISION_PORT', '8088'))
 MODEL_PATH = os.environ.get('VISION_MODEL_PATH', os.path.join('models', 'yolo11n.pt'))
 
 
+def resolve_tracker_path():
+    configured = str(os.environ.get('VISION_TRACKER_PATH', '')).strip()
+    if configured and os.path.exists(configured):
+        return configured
+
+    default_path = os.path.join('models', 'bytetrack.yaml')
+    if os.path.exists(default_path):
+        return default_path
+
+    return 'bytetrack.yaml'
+
+
 def image_size(image: Image.Image) -> Tuple[int, int]:
     width, height = image.size
     return max(width, 1), max(height, 1)
@@ -52,7 +64,7 @@ def crop_base64(image: Image.Image, bbox, width: int, height: int, padding: floa
 
 class VisionHandler(BaseHTTPRequestHandler):
     model = YOLO(MODEL_PATH)
-    tracker = 'bytetrack.yaml'
+    tracker = resolve_tracker_path()
 
     def _send_json(self, status, payload):
         encoded = json.dumps(payload).encode('utf-8')

@@ -153,9 +153,24 @@
 
     on('components', () => {
         const rows = document.getElementById('component-rows');
+        const trackingForm = document.getElementById('vehicle-tracking-form');
+
+        function applyTrackingConfig(item) {
+            if (!trackingForm || !item) {
+                return;
+            }
+            trackingForm.maxLostFrames.value = String(item.maxLostFrames ?? 24);
+            trackingForm.trackHighThreshold.value = String(item.trackHighThreshold ?? 0.55);
+            trackingForm.trackLowThreshold.value = String(item.trackLowThreshold ?? 0.1);
+            trackingForm.newTrackThreshold.value = String(item.newTrackThreshold ?? 0.6);
+            trackingForm.matchThreshold.value = String(item.matchThreshold ?? 0.8);
+            trackingForm.fuseScore.checked = item.fuseScore !== false;
+        }
 
         async function load() {
             const data = await request('/api/components');
+            const trackingItem = data.items.find((item) => item.id === 'vehicle-tracking');
+            applyTrackingConfig(trackingItem ? trackingItem.config : null);
             rows.innerHTML = data.items.map((item) => `
                 <tr>
                     <td>${item.name}</td>
@@ -166,10 +181,30 @@
                     <td>
                         <button class="toggle-component" data-id="${item.id}" data-enabled="${item.enabled ? '1' : '0'}">${item.enabled ? label('labelDisable', 'Disable') : label('labelEnable', 'Enable')}</button>
                         <button class="reload-component" data-id="${item.id}">${label('labelReload', 'Reload')}</button>
-                        <button class="install-models" data-id="${item.id}">${label('labelInstallModels', 'Install Model(s)')}</button>
+                        ${item.missingRequiredModels && item.missingRequiredModels.length > 0 ? `<button class="install-models" data-id="${item.id}">${label('labelInstallModels', 'Install Model(s)')}</button>` : ''}
                     </td>
                 </tr>
             `).join('');
+        }
+
+        if (trackingForm) {
+            trackingForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                await request('/api/components/vehicle-tracking/configure', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        config: {
+                            maxLostFrames: Number(trackingForm.maxLostFrames.value || 24),
+                            trackHighThreshold: Number(trackingForm.trackHighThreshold.value || 0.55),
+                            trackLowThreshold: Number(trackingForm.trackLowThreshold.value || 0.1),
+                            newTrackThreshold: Number(trackingForm.newTrackThreshold.value || 0.6),
+                            matchThreshold: Number(trackingForm.matchThreshold.value || 0.8),
+                            fuseScore: trackingForm.fuseScore.checked
+                        }
+                    })
+                });
+                await load();
+            });
         }
 
         rows.addEventListener('click', async (event) => {

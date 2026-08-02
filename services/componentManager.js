@@ -88,7 +88,9 @@ class ComponentManager {
                 const runtime = definition.createRuntime({
                     eventBus: this.eventBus,
                     logger: this.logger,
-                    config: state.config
+                    config: state.config,
+                    componentId: state.id,
+                    modelsPath: this.modelsPath
                 });
                 if (runtime && runtime.start) {
                     await runtime.start();

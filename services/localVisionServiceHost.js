@@ -49,7 +49,8 @@ class LocalVisionServiceHost {
                 ...process.env,
                 VISION_HOST: '127.0.0.1',
                 VISION_PORT: '8088',
-                VISION_MODEL_PATH: path.join(this.rootPath, 'models', 'yolo11n.pt')
+                VISION_MODEL_PATH: path.join(this.rootPath, 'models', 'yolo11n.pt'),
+                VISION_TRACKER_PATH: path.join(this.rootPath, 'models', 'bytetrack.yaml')
             },
             stdio: ['ignore', 'pipe', 'pipe'],
             windowsHide: true

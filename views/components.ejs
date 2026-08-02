@@ -14,6 +14,13 @@
       data-label-disable="<%= t('components.disable') %>"
       data-label-reload="<%= t('components.reload') %>"
       data-label-install-models="<%= t('components.installModels') %>"
+    data-label-save="<%= t('common.save') %>"
+    data-label-max-lost-frames="<%= t('components.maxLostFrames') %>"
+    data-label-track-high-threshold="<%= t('components.trackHighThreshold') %>"
+    data-label-track-low-threshold="<%= t('components.trackLowThreshold') %>"
+    data-label-new-track-threshold="<%= t('components.newTrackThreshold') %>"
+    data-label-match-threshold="<%= t('components.matchThreshold') %>"
+    data-label-fuse-score="<%= t('components.fuseScore') %>"
       data-request-failed="<%= t('common.requestFailed') %>"
       data-health-healthy="<%= t('health.healthy') %>"
       data-health-degraded="<%= t('health.degraded') %>"
@@ -41,6 +48,42 @@
     </div>
 </header>
 <main class="page">
+    <section class="card">
+        <div class="section-head">
+            <h2><%= t('components.trackerSettingsTitle') %></h2>
+        </div>
+        <p class="hero-copy"><%= t('components.trackerSettingsCopy') %></p>
+        <form id="vehicle-tracking-form" class="settings-grid">
+            <label>
+                <span><%= t('components.maxLostFrames') %></span>
+                <input name="maxLostFrames" type="number" min="1" max="300" step="1" value="24">
+            </label>
+            <label>
+                <span><%= t('components.trackHighThreshold') %></span>
+                <input name="trackHighThreshold" type="number" min="0.05" max="0.99" step="0.01" value="0.55">
+            </label>
+            <label>
+                <span><%= t('components.trackLowThreshold') %></span>
+                <input name="trackLowThreshold" type="number" min="0.01" max="0.95" step="0.01" value="0.10">
+            </label>
+            <label>
+                <span><%= t('components.newTrackThreshold') %></span>
+                <input name="newTrackThreshold" type="number" min="0.05" max="0.99" step="0.01" value="0.60">
+            </label>
+            <label>
+                <span><%= t('components.matchThreshold') %></span>
+                <input name="matchThreshold" type="number" min="0.05" max="0.99" step="0.01" value="0.80">
+            </label>
+            <label class="inline-toggle">
+                <input name="fuseScore" type="checkbox" checked>
+                <span><%= t('components.fuseScore') %></span>
+            </label>
+            <div class="settings-actions">
+                <button type="submit"><%= t('common.save') %></button>
+            </div>
+        </form>
+    </section>
+
     <section class="card">
         <h2><%= t('components.managerTitle') %></h2>
         <table>

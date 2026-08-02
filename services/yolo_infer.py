@@ -8,6 +8,18 @@ from PIL import Image
 from ultralytics import YOLO
 
 
+def resolve_tracker_path() -> str:
+    configured = str(os.environ.get('VISION_TRACKER_PATH', '')).strip()
+    if configured and os.path.exists(configured):
+        return configured
+
+    default_path = os.path.join('models', 'bytetrack.yaml')
+    if os.path.exists(default_path):
+        return default_path
+
+    return 'bytetrack.yaml'
+
+
 def load_payload():
     raw = sys.stdin.read()
     if not raw.strip():
@@ -67,7 +79,8 @@ def main():
     image_bytes = base64.b64decode(image_base64)
     image = Image.open(io.BytesIO(image_bytes)).convert('RGB')
     width, height = image_size(image)
-    results = model.track(image, conf=confidence_threshold, iou=iou_threshold, persist=True, tracker='bytetrack.yaml', verbose=False)
+    tracker_path = resolve_tracker_path()
+    results = model.track(image, conf=confidence_threshold, iou=iou_threshold, persist=True, tracker=tracker_path, verbose=False)
 
     vehicles = []
     people = []

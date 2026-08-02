@@ -110,7 +110,15 @@
     "installModels": "تثبيت النموذج/النماذج",
     "reload": "إعادة تحميل",
     "enable": "تفعيل",
-    "disable": "تعطيل"
+    "disable": "تعطيل",
+    "trackerSettingsTitle": "إعدادات تتبع المركبات",
+    "trackerSettingsCopy": "اضبط ByteTrack هنا. هذا المكوّن يكتب ملف التتبع المستخدم في التحليل المحلي للرؤية.",
+    "maxLostFrames": "أقصى عدد إطارات مفقودة",
+    "trackHighThreshold": "عتبة التتبع العليا",
+    "trackLowThreshold": "عتبة التتبع الدنيا",
+    "newTrackThreshold": "عتبة المسار الجديد",
+    "matchThreshold": "عتبة المطابقة",
+    "fuseScore": "دمج الدرجة"
   },
   "dataset": {
     "settingsTitle": "إعدادات جمع البيانات",

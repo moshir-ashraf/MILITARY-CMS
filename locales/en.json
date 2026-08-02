@@ -111,7 +111,15 @@
     "installModels": "Install Model(s)",
     "reload": "Reload",
     "enable": "Enable",
-    "disable": "Disable"
+    "disable": "Disable",
+    "trackerSettingsTitle": "Vehicle Tracking Settings",
+    "trackerSettingsCopy": "Tune ByteTrack here. The component writes the tracker profile used by local vision analysis.",
+    "maxLostFrames": "Max Lost Frames",
+    "trackHighThreshold": "Track High Threshold",
+    "trackLowThreshold": "Track Low Threshold",
+    "newTrackThreshold": "New Track Threshold",
+    "matchThreshold": "Match Threshold",
+    "fuseScore": "Fuse Score"
   },
   "dataset": {
     "settingsTitle": "Dataset Collection Settings",
