@@ -21,6 +21,8 @@ function localizeHealth(value) {
     if (value === 'Stopped') return t('health.stopped');
     return value;
 }
+const movementItems = Array.isArray(recentActivity) ? recentActivity.slice(0, 8) : [];
+const visionState = vision || { health: 'Unknown', mode: 'fallback', modelId: 'yolo11n-coco', ready: false };
 %>
 <header class="topbar">
     <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
@@ -42,77 +44,73 @@ function localizeHealth(value) {
     </div>
 </header>
 <main class="page">
-    <section class="card-grid">
-        <article class="card"><h3><%= t('dashboard.camerasOnline') %></h3><p><%= camerasOnline %></p></article>
-        <article class="card"><h3><%= t('dashboard.vehiclesInside') %></h3><p><%= stats.vehiclesInside %></p></article>
-        <article class="card"><h3><%= t('dashboard.entriesToday') %></h3><p><%= stats.vehicleEntriesToday %></p></article>
-        <article class="card"><h3><%= t('dashboard.exitsToday') %></h3><p><%= stats.vehicleExitsToday %></p></article>
-        <article class="card"><h3><%= t('dashboard.peopleEventsToday') %></h3><p><%= stats.peopleEventsToday || 0 %></p></article>
+    <section class="hero-card">
+        <div>
+            <p class="eyebrow"><%= t('dashboard.movementOverview') %></p>
+            <h2><%= t('dashboard.operatorSummary') %></h2>
+            <p class="hero-copy"><%= t('dashboard.operatorSummaryCopy') %></p>
+        </div>
+        <div class="hero-badge"><%= t('dashboard.liveStatus') %></div>
     </section>
+
+    <section class="card-grid">
+        <article class="card stat-card">
+            <h3><%= t('dashboard.camerasOnline') %></h3>
+            <p class="stat-value"><%= camerasOnline %></p>
+        </article>
+        <article class="card stat-card">
+            <h3><%= t('dashboard.vehiclesInside') %></h3>
+            <p class="stat-value"><%= stats.vehiclesInside %></p>
+        </article>
+        <article class="card stat-card">
+            <h3><%= t('dashboard.entriesToday') %></h3>
+            <p class="stat-value"><%= stats.vehicleEntriesToday %></p>
+        </article>
+        <article class="card stat-card">
+            <h3><%= t('dashboard.exitsToday') %></h3>
+            <p class="stat-value"><%= stats.vehicleExitsToday %></p>
+        </article>
+        <article class="card stat-card">
+            <h3><%= t('dashboard.visionModel') %></h3>
+            <p class="stat-value"><%= visionState.ready ? 'YOLO' : 'Fallback' %></p>
+            <p class="hero-copy"><%= visionState.modelId %> · <%= visionState.mode %></p>
+        </article>
+    </section>
+
+    <section class="content-grid">
+        <article class="card">
+            <div class="section-head">
+                <h3><%= t('dashboard.recentActivity') %></h3>
+                <span class="pill"><%= movementItems.length %></span>
+            </div>
+            <% if (movementItems.length) { %>
+                <ul class="timeline">
+                    <% movementItems.forEach((entry) => { %>
+                        <li>
+                            <strong><%= entry.direction === 'entry' ? t('gates.entry') : (entry.direction === 'exit' ? t('gates.exit') : t('common.event')) %></strong>
+                            <span><%= entry.gateId || entry.cameraId || '-' %></span>
+                            <small><%= entry.timestamp || entry.createdAt || '-' %></small>
+                        </li>
+                    <% }) %>
+                </ul>
+            <% } else { %>
+                <p class="empty-state"><%= t('dashboard.noActivity') %></p>
+            <% } %>
+        </article>
+    </section>
+
     <section class="card">
-        <h2><%= t('dashboard.componentStatus') %></h2>
+        <div class="section-head">
+            <h3><%= t('dashboard.componentStatus') %></h3>
+        </div>
         <table>
-            <thead><tr><th><%= t('common.name') %></th><th><%= t('common.version') %></th><th><%= t('common.health') %></th><th><%= t('common.enabled') %></th></tr></thead>
+            <thead><tr><th><%= t('common.name') %></th><th><%= t('common.health') %></th><th><%= t('common.enabled') %></th></tr></thead>
             <tbody>
             <% components.forEach((item) => { %>
                 <tr>
                     <td><%= item.name %></td>
-                    <td><%= item.version %></td>
                     <td><%= localizeHealth(item.health) %></td>
                     <td><%= item.enabled ? t('common.yes') : t('common.no') %></td>
-                </tr>
-            <% }) %>
-            </tbody>
-        </table>
-    </section>
-    <section class="card">
-        <h2><%= t('dashboard.recentAlerts') %></h2>
-        <ul>
-            <% recentAlerts.forEach((alert) => { %>
-                <li><%= alert.type %> - <%= alert.createdAt %></li>
-            <% }) %>
-        </ul>
-    </section>
-    <section class="card">
-        <h2><%= t('dashboard.recentActivity') %></h2>
-        <ul>
-            <% recentActivity.forEach((entry) => { %>
-                <li><%= entry.direction === 'entry' ? t('gates.entry') : (entry.direction === 'exit' ? t('gates.exit') : t('common.event')) %> - <%= entry.timestamp || entry.createdAt %></li>
-            <% }) %>
-        </ul>
-    </section>
-    <section class="card">
-        <h2><%= t('dashboard.dependencies') %></h2>
-        <p><strong><%= t('dashboard.ffmpeg') %>:</strong> <%= dependencies.ffmpegAvailable ? t('dashboard.installed') : t('dashboard.notInstalled') %></p>
-        <p><strong><%= t('dashboard.executablePath') %>:</strong> <code><%= dependencies.ffmpegExecutable || '-' %></code></p>
-    </section>
-    <section class="card">
-        <h2><%= t('common.registry') %></h2>
-        <table>
-            <thead><tr><th><%= t('common.plate') %></th><th><%= t('common.owner') %></th><th><%= t('common.department') %></th><th><%= t('common.notes') %></th></tr></thead>
-            <tbody>
-            <% vehicleRegistry.forEach((item) => { %>
-                <tr>
-                    <td><%= item.plate %></td>
-                    <td><%= item.owner %></td>
-                    <td><%= item.department %></td>
-                    <td><%= item.notes %></td>
-                </tr>
-            <% }) %>
-            </tbody>
-        </table>
-    </section>
-    <section class="card">
-        <h2><%= t('common.history') %></h2>
-        <table>
-            <thead><tr><th><%= t('common.vehicle') %></th><th><%= t('common.entry') %></th><th><%= t('common.exit') %></th><th><%= t('common.durationSeconds') %></th></tr></thead>
-            <tbody>
-            <% recentVisits.forEach((item) => { %>
-                <tr>
-                    <td><%= item.vehicleId %></td>
-                    <td><%= item.enteredAt %></td>
-                    <td><%= item.exitedAt %></td>
-                    <td><%= item.durationSeconds %></td>
                 </tr>
             <% }) %>
             </tbody>

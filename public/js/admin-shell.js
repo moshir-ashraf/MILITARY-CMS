@@ -111,7 +111,8 @@
             rows.innerHTML = data.items.map((item) => `
                 <tr>
                     <td>${item.name}</td>
-                    <td>${item.direction}</td>
+                    <td>${(item.insideCameraIds || []).join(', ') || '-'}</td>
+                    <td>${(item.outsideCameraIds || []).join(', ') || '-'}</td>
                     <td><button data-id="${item.id}" class="delete-gate">${label('labelDelete', 'Delete')}</button></td>
                 </tr>
             `).join('');
@@ -123,8 +124,9 @@
                 method: 'POST',
                 body: JSON.stringify({
                     name: form.name.value.trim(),
-                    direction: form.direction.value,
-                    cameraIds: form.cameraIds.value.split(',').map((value) => value.trim()).filter(Boolean),
+                    direction: 'entry',
+                    insideCameraIds: form.insideCameraIds.value.split(',').map((value) => value.trim()).filter(Boolean),
+                    outsideCameraIds: form.outsideCameraIds.value.split(',').map((value) => value.trim()).filter(Boolean),
                     crossingLine: {
                         x1: Number(form.lineX1.value || 0.2),
                         y1: Number(form.lineY1.value || 0.5),

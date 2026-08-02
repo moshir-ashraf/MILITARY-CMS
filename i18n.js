@@ -3,7 +3,7 @@ const path = require('path');
 
 const LOCALES_DIR = path.join(__dirname, 'locales');
 const SUPPORTED_LOCALES = ['en', 'ar'];
-const DEFAULT_LOCALE = 'en';
+const DEFAULT_LOCALE = 'ar';
 
 function loadLocale(locale) {
     try {

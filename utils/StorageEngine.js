@@ -35,10 +35,10 @@ class StorageEngine {
   }
 
   async loadSeedData(file) {
-    const candidates = [path.join(__dirname, "..", "Data", file)];
-    if (process.resourcesPath) {
-      candidates.push(path.join(process.resourcesPath, "Data", file));
-    }
+    const candidates = [
+      path.join(this.root, file),
+      path.join(__dirname, "..", "data", file)
+    ];
 
     for (const candidate of candidates) {
       try {
@@ -99,9 +99,7 @@ class StorageEngine {
   async writeUnlocked(model, records) {
     await this.ensure();
     const fullPath = this.pathFor(model);
-    const tempPath = `${fullPath}.tmp-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    await fs.writeFile(tempPath, `${JSON.stringify(records, null, 2)}\n`, "utf8");
-    await fs.rename(tempPath, fullPath);
+    await fs.writeFile(fullPath, `${JSON.stringify(records, null, 2)}\n`, "utf8");
   }
 
   async create(model, data) {

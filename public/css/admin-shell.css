@@ -1,28 +1,36 @@
 :root {
-    --bg: #0f172a;
-    --surface: #111827;
-    --surface-border: #1f2937;
-    --text: #e5e7eb;
-    --accent: #7dd3fc;
-    --input: #0b1220;
-    --input-border: #334155;
+    --bg: #07111f;
+    --surface: #101b2d;
+    --surface-border: #203047;
+    --text: #eef4ff;
+    --accent: #6ee7f9;
+    --accent-strong: #3b82f6;
+    --input: #0d1728;
+    --input-border: #314766;
+    --muted: #8ba0bc;
+    --shell-width: min(1280px, calc(100vw - 40px));
+    --control-width: 8.5rem;
 }
 
 :root[data-theme="light"] {
-    --bg: #f3f4f6;
+    --bg: #f5f8ff;
     --surface: #ffffff;
-    --surface-border: #d1d5db;
-    --text: #111827;
-    --accent: #0369a1;
+    --surface-border: #d7e0eb;
+    --text: #142033;
+    --accent: #0f766e;
+    --accent-strong: #2563eb;
     --input: #ffffff;
-    --input-border: #9ca3af;
+    --input-border: #c9d6e5;
+    --muted: #5f6f86;
 }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--bg);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 80%, black 20%) 100%);
     color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 a {
@@ -31,64 +39,217 @@ a {
 }
 
 .topbar {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(180px, 1.2fr) minmax(0, 2fr) auto;
     align-items: center;
-    justify-content: space-between;
-    padding: 12px 18px;
-    background: var(--surface);
+    padding: 14px 20px;
+    background: color-mix(in srgb, var(--surface) 92%, white 8%);
     border-bottom: 1px solid var(--surface-border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    gap: 16px;
 }
 
 .topbar nav {
     display: flex;
     gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    min-width: 0;
 }
 
 .brand img {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     object-fit: contain;
 }
 
+.brand h1,
+.topbar nav a,
+.hero-card h2,
+.card h2,
+.section-head h3,
+.stat-card h3,
+.timeline strong,
+.timeline span,
+.timeline small,
+.card p,
+.empty-state,
+button,
+select,
+input,
+label {
+    overflow-wrap: anywhere;
+}
+
+.topbar h1,
+.topbar nav a {
+    white-space: nowrap;
+}
+
+.topbar-actions,
+.auth-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+}
+
+.topbar-actions select,
+.auth-actions select {
+    width: var(--control-width);
+    min-width: var(--control-width);
+}
+
+.topbar-actions button,
+.auth-actions button,
+button {
+    min-width: var(--control-width);
+}
+
+.topbar-actions form button {
+    min-width: auto;
+}
+
 .page {
-    padding: 18px;
+    padding: 20px;
+    display: grid;
+    gap: 16px;
+    width: var(--shell-width);
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.hero-card,
+.card {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.hero-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.hero-copy {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+.hero-badge,
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    background: color-mix(in srgb, var(--accent-strong) 18%, transparent);
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.card-grid,
+.content-grid {
     display: grid;
     gap: 16px;
 }
 
 .card-grid {
-    display: grid;
-    gap: 16px;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
 
-.card {
-    background: var(--surface);
+.content-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.hero-card h2,
+.card h2,
+.section-head h3 {
+    margin: 0;
+}
+
+.stat-card h3 {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.stat-value {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.timeline li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--surface) 80%, var(--accent-strong) 10%);
     border: 1px solid var(--surface-border);
-    border-radius: 8px;
-    padding: 14px;
+    display: grid;
+    gap: 4px;
+}
+
+.timeline small,
+.empty-state {
+    color: var(--muted);
+}
+
+.empty-state {
+    margin: 8px 0 0;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
 }
 
 td, th {
     border-bottom: 1px solid var(--surface-border);
-    padding: 8px;
+    padding: 10px 8px;
     text-align: left;
+    vertical-align: top;
+    word-break: break-word;
 }
 
 input, select, button {
-    padding: 8px;
-    border-radius: 6px;
+    padding: 9px 10px;
+    border-radius: 8px;
     border: 1px solid var(--input-border);
     background: var(--input);
     color: var(--text);
@@ -108,16 +269,11 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
 }
 
 .error {
     color: #fca5a5;
-}
-
-.topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 
 .topbar-actions form {
@@ -127,4 +283,46 @@ button {
 .auth-actions {
     justify-content: flex-end;
     margin-bottom: 10px;
+}
+
+body[dir="rtl"] td,
+body[dir="rtl"] th {
+    text-align: right;
+}
+
+body[dir="rtl"] .topbar,
+body[dir="rtl"] .hero-card,
+body[dir="rtl"] .section-head {
+    flex-direction: row-reverse;
+}
+
+body[dir="rtl"] .topbar {
+    grid-template-columns: auto minmax(0, 2fr) minmax(180px, 1.2fr);
+}
+
+body[dir="rtl"] .topbar nav,
+body[dir="rtl"] .topbar-actions,
+body[dir="rtl"] .auth-actions {
+    justify-content: flex-start;
+}
+
+@media (max-width: 1080px) {
+    .topbar {
+        grid-template-columns: 1fr;
+        justify-items: start;
+    }
+
+    .topbar nav {
+        justify-content: flex-start;
+    }
+
+    .topbar-actions,
+    .auth-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .page {
+        width: 100%;
+    }
 }

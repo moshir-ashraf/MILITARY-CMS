@@ -67,12 +67,20 @@
     "componentStatus": "Component Status",
     "recentAlerts": "Recent Alerts",
     "recentActivity": "Recent Activity",
+    "visionModel": "Vision Model",
     "peopleEventsToday": "People Events Today",
     "dependencies": "Dependencies",
     "ffmpeg": "FFmpeg",
     "installed": "Installed",
     "notInstalled": "Not Installed",
-    "executablePath": "Executable Path"
+    "executablePath": "Executable Path",
+    "movementOverview": "Movement overview",
+    "operatorSummary": "Gate movement summary",
+    "operatorSummaryCopy": "See entries and exits quickly without technical clutter.",
+    "liveStatus": "Live",
+    "noActivity": "No movement recorded yet.",
+    "noAlerts": "No new alerts.",
+    "alert": "Alert"
   },
   "cameras": {
     "addTitle": "Add Camera",
@@ -90,8 +98,12 @@
     "namePlaceholder": "Gate Name",
     "entry": "Entry",
     "exit": "Exit",
+    "inside": "Inside",
+    "outside": "Outside",
     "configuredTitle": "Configured Gates",
-    "cameraIdsPlaceholder": "Camera IDs (comma separated)"
+    "cameraIdsPlaceholder": "Camera IDs (comma separated)",
+    "insideCameraIdsPlaceholder": "Inside camera IDs (comma separated)",
+    "outsideCameraIdsPlaceholder": "Outside camera IDs (comma separated)"
   },
   "components": {
     "managerTitle": "Component Manager",

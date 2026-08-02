@@ -38,23 +38,17 @@ async function dashboard(req, res) {
     const container = getContainer(req);
     const stats = await container.analyticsService.getDashboardStats();
     const cameras = container.cameraManager.list();
-    const alerts = await container.alertManager.listRecent(10);
     const components = container.componentManager.list();
-    const registry = await container.analyticsService.listVehicleRegistry();
-    const visits = await container.analyticsService.listVehicleVisits(20);
-    const dependencies = container.rtspAdapterService && container.rtspAdapterService.getRuntimeInfo
-        ? container.rtspAdapterService.getRuntimeInfo()
-        : { ffmpegExecutable: '', ffmpegAvailable: false };
+    const vision = container.visionServiceClient && container.visionServiceClient.getStatus
+        ? container.visionServiceClient.getStatus()
+        : { health: 'Unknown', mode: 'fallback', modelId: 'yolo11n-coco', ready: false };
     return res.render('dashboard', {
         account: req.session.account,
         stats,
         camerasOnline: cameras.filter((camera) => camera.health === 'Online').length,
-        recentAlerts: alerts,
         recentActivity: stats.recentActivity || [],
-        vehicleRegistry: registry,
-        recentVisits: visits,
         components,
-        dependencies,
+        vision,
         appName: req.t('app.name')
     });
 }

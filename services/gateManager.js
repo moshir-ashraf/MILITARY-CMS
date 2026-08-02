@@ -17,6 +17,12 @@ class GateManager {
 
     async create(payload) {
         const gates = this.config.getGates();
+        const insideCameraIds = Array.isArray(payload.insideCameraIds)
+            ? payload.insideCameraIds
+            : (Array.isArray(payload.cameraIds) ? payload.cameraIds : []);
+        const outsideCameraIds = Array.isArray(payload.outsideCameraIds)
+            ? payload.outsideCameraIds
+            : [];
         const record = {
             id: String(Date.now()),
             name: String(payload.name || '').trim(),
@@ -27,7 +33,9 @@ class GateManager {
             detectionSettings: payload.detectionSettings && typeof payload.detectionSettings === 'object'
                 ? payload.detectionSettings
                 : {},
-            cameraIds: Array.isArray(payload.cameraIds) ? payload.cameraIds : []
+            cameraIds: Array.isArray(payload.cameraIds) ? payload.cameraIds : [...insideCameraIds, ...outsideCameraIds],
+            insideCameraIds,
+            outsideCameraIds
         };
         mapObject(record, payload, record);
         gates.push(record);
@@ -42,10 +50,20 @@ class GateManager {
         if (index === -1) {
             return null;
         }
-        gates[index] = {
+        const next = {
             ...gates[index],
             ...patch
         };
+        if (Array.isArray(patch.insideCameraIds)) {
+            next.insideCameraIds = patch.insideCameraIds;
+        }
+        if (Array.isArray(patch.outsideCameraIds)) {
+            next.outsideCameraIds = patch.outsideCameraIds;
+        }
+        if (!Array.isArray(next.cameraIds)) {
+            next.cameraIds = [...(next.insideCameraIds || []), ...(next.outsideCameraIds || [])];
+        }
+        gates[index] = next;
         mapObject(gates[index], patch, gates[index]);
         await this.config.setGates(gates);
         this.eventBus.publish('gate.updated', { gate: gates[index] });
@@ -69,7 +87,14 @@ class GateManager {
     }
 
     findByCameraId(cameraId) {
-        return this.config.getGates().find((gate) => Array.isArray(gate.cameraIds) && gate.cameraIds.includes(cameraId)) || null;
+        return this.config.getGates().find((gate) => {
+            const ids = [
+                ...(Array.isArray(gate.cameraIds) ? gate.cameraIds : []),
+                ...(Array.isArray(gate.insideCameraIds) ? gate.insideCameraIds : []),
+                ...(Array.isArray(gate.outsideCameraIds) ? gate.outsideCameraIds : [])
+            ];
+            return ids.includes(cameraId);
+        }) || null;
     }
 }
 

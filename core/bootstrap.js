@@ -13,6 +13,7 @@ const DatasetCollectionService = require('../services/datasetCollectionService')
 const StreamIngestionService = require('../services/streamIngestionService');
 const RtspAdapterService = require('../services/rtspAdapterService');
 const DetectionPipelineService = require('../services/detectionPipelineService');
+const LocalVisionServiceHost = require('../services/localVisionServiceHost');
 
 async function bootstrap({ rootPath }) {
     const eventBus = new EventBus();
@@ -49,10 +50,18 @@ async function bootstrap({ rootPath }) {
         config
     });
 
+    const localVisionServiceHost = new LocalVisionServiceHost({
+        logger,
+        rootPath,
+        config
+    });
+
     const visionServiceClient = new VisionServiceClient({
         eventBus,
         logger,
-        config
+        config,
+        componentManager,
+        endpoint: localVisionServiceHost.endpoint
     });
 
     const alertManager = new AlertManager({
@@ -86,6 +95,9 @@ async function bootstrap({ rootPath }) {
         cameraManager,
         config
     });
+
+    await localVisionServiceHost.initialize();
+
     const detectionPipelineService = new DetectionPipelineService({
         eventBus,
         logger,
@@ -110,6 +122,7 @@ async function bootstrap({ rootPath }) {
         eventBus,
         logger,
         config,
+        localVisionServiceHost,
         storage,
         componentManager,
         cameraManager,

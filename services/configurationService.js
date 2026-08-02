@@ -12,7 +12,11 @@ const DEFAULT_CONFIG = {
         ffmpegPath: '',
         visionService: {
             endpoint: '',
-            timeoutMs: 2500
+                timeoutMs: 2500,
+                pythonPath: '',
+                modelPath: '',
+                confidenceThreshold: 0.45,
+                iouThreshold: 0.45
         }
     },
     cameras: [],

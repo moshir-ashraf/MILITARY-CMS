@@ -64,9 +64,27 @@ async function start() {
         });
     });
 
-    app.listen(port, host, () => {
+    const server = app.listen(port, host, () => {
         console.log(`Security Gate Analytics running on http://${host}:${port}`);
     });
+
+    async function shutdown() {
+        try {
+            if (container.localVisionServiceHost && container.localVisionServiceHost.stop) {
+                await container.localVisionServiceHost.stop();
+            }
+        } catch (error) {
+            console.error('Failed stopping local vision service', error);
+        }
+        try {
+            server.close(() => process.exit(0));
+        } catch {
+            process.exit(0);
+        }
+    }
+
+    process.on('SIGINT', shutdown);
+    process.on('SIGTERM', shutdown);
 }
 
 start().catch((error) => {

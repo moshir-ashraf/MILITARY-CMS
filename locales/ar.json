@@ -65,13 +65,21 @@
     "exitsToday": "خروج اليوم",
     "componentStatus": "حالة المكوّنات",
     "recentAlerts": "آخر التنبيهات",
-    "recentActivity": "آخر النشاطات",
+    "recentActivity": "آخر الحركة",
+    "visionModel": "نموذج الرؤية",
     "peopleEventsToday": "أحداث الأشخاص اليوم",
     "dependencies": "الاعتماديات",
     "ffmpeg": "FFmpeg",
     "installed": "مثبت",
     "notInstalled": "غير مثبت",
-    "executablePath": "مسار الملف التنفيذي"
+    "executablePath": "مسار الملف التنفيذي",
+    "movementOverview": "نظرة سريعة على الحركة",
+    "operatorSummary": "ملخص الحركة في البوابات",
+    "operatorSummaryCopy": "اعرض الدخول والخروج بسرعة دون تعقيد فني.",
+    "liveStatus": "مباشر",
+    "noActivity": "لا توجد حركة مسجلة بعد.",
+    "noAlerts": "لا توجد تنبيهات جديدة.",
+    "alert": "تنبيه"
   },
   "cameras": {
     "addTitle": "إضافة كاميرا",
@@ -89,8 +97,12 @@
     "namePlaceholder": "اسم البوابة",
     "entry": "دخول",
     "exit": "خروج",
+    "inside": "من الداخل",
+    "outside": "من الخارج",
     "configuredTitle": "البوابات المهيأة",
-    "cameraIdsPlaceholder": "معرّفات الكاميرات (مفصولة بفواصل)"
+    "cameraIdsPlaceholder": "معرّفات الكاميرات (مفصولة بفواصل)",
+    "insideCameraIdsPlaceholder": "كاميرات الداخل (مفصولة بفواصل)",
+    "outsideCameraIdsPlaceholder": "كاميرات الخارج (مفصولة بفواصل)"
   },
   "components": {
     "managerTitle": "مدير المكوّنات",
