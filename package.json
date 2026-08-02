@@ -8,6 +8,7 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
+    "setup": "node scripts/setup.js",
     "test": "echo \"No tests configured\""
   },
   "dependencies": {

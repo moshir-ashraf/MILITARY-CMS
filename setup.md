@@ -14,6 +14,11 @@ This project is designed to run locally inside this folder.
 npm install
 ```
 
+Or run the full local bootstrap:
+```bash
+npm run setup
+```
+
 ## Run
 ```bash
 npm start

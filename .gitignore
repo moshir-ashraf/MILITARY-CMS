@@ -11,3 +11,6 @@ dist/*
 *.xlsx
 scripts/qr_codes/*
 *.json.tmp
+vision-service/.venv/
+vision-service/__pycache__/
+vision-service/*.pyc
