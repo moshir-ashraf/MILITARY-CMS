@@ -1,4 +1,5 @@
 const net = require('net');
+const mapObject = require('../utils/Mapper');
 
 class CameraManager {
     constructor({ eventBus, logger, config }) {
@@ -6,10 +7,17 @@ class CameraManager {
         this.logger = logger;
         this.config = config;
         this.health = new Map();
+        this.streamState = new Map();
         this.timer = null;
     }
 
     async initialize() {
+        this.eventBus.subscribe('camera.stream.started', ({ cameraId }) => {
+            this.streamState.set(cameraId, 'Running');
+        });
+        this.eventBus.subscribe('camera.stream.stopped', ({ cameraId }) => {
+            this.streamState.set(cameraId, 'Stopped');
+        });
         await this.refreshHealth();
         const intervalMs = Number(this.config.getSystem().cameraHealthIntervalMs || 15000);
         this.timer = setInterval(() => {
@@ -22,7 +30,8 @@ class CameraManager {
     list() {
         return this.config.getCameras().map((camera) => ({
             ...camera,
-            health: this.health.get(camera.id) || 'Unknown'
+            health: this.health.get(camera.id) || 'Unknown',
+            streamState: this.streamState.get(camera.id) || 'Stopped'
         }));
     }
 
@@ -36,6 +45,7 @@ class CameraManager {
             enabled: payload.enabled !== false,
             description: String(payload.description || '').trim()
         };
+        mapObject(record, payload, record);
         cameras.push(record);
         await this.config.setCameras(cameras);
         this.eventBus.publish('camera.created', { camera: record });
@@ -53,6 +63,7 @@ class CameraManager {
             ...cameras[index],
             ...patch
         };
+        mapObject(cameras[index], patch, cameras[index]);
         await this.config.setCameras(cameras);
         this.eventBus.publish('camera.updated', { camera: cameras[index] });
         await this.refreshSingle(cameras[index]);
@@ -70,6 +81,10 @@ class CameraManager {
         this.health.delete(id);
         this.eventBus.publish('camera.removed', { camera: removed });
         return removed;
+    }
+
+    findById(id) {
+        return this.config.getCameras().find((camera) => camera.id === id) || null;
     }
 
     async refreshHealth() {

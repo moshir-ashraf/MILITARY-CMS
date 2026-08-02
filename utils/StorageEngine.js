@@ -6,13 +6,7 @@ class StorageEngine {
   constructor(root) {
     this.root = root;
     this.models = {
-      itemModel: "items.json",
       userModel: "users.json",
-      transactionModel: "transactions.json",
-      providerModel: "providers.json",
-      expiryLotModel: "expiry-lots.json",
-      rationRuleModel: "ration-rules.json",
-      signerProfileModel: "signer-profiles.json",
       alertModel: "alerts.json",
       componentStateModel: "component-states.json",
       vehicleEventModel: "vehicle-events.json",

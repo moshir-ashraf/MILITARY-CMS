@@ -84,15 +84,31 @@ class ComponentManager {
 
     async startComponentRuntime(definition, state) {
         if (definition.createRuntime && typeof definition.createRuntime === 'function') {
-            const runtime = definition.createRuntime({
-                eventBus: this.eventBus,
-                logger: this.logger,
-                config: state.config
-            });
-            if (runtime && runtime.start) {
-                await runtime.start();
+            try {
+                const runtime = definition.createRuntime({
+                    eventBus: this.eventBus,
+                    logger: this.logger,
+                    config: state.config
+                });
+                if (runtime && runtime.start) {
+                    await runtime.start();
+                }
+                state.runtime = runtime || null;
+                state.health = 'Healthy';
+                state.statusMessage = 'Running';
+            } catch (error) {
+                state.runtime = null;
+                state.health = 'Degraded';
+                state.statusMessage = `Runtime start failed: ${error.message}`;
+                this.eventBus.publish('component.unhealthy', {
+                    componentId: state.id,
+                    message: state.statusMessage
+                });
+                this.logger.error('Component runtime start failed', {
+                    componentId: state.id,
+                    error: error.message
+                });
             }
-            state.runtime = runtime || null;
         }
     }
 

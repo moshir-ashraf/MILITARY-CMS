@@ -1,7 +1,8 @@
 function requireAuth(req, res, next) {
+    const loginRequiredMessage = req.t ? req.t('auth.loginRequired') : 'Login required';
     if (!req.session || !req.session.account) {
         if (req.path.startsWith('/api/')) {
-            return res.status(401).json({ success: false, message: 'Login required' });
+            return res.status(401).json({ success: false, message: loginRequiredMessage });
         }
         return res.redirect('/login');
     }
@@ -10,23 +11,25 @@ function requireAuth(req, res, next) {
 
 function requireRole(role) {
     return (req, res, next) => {
+        const loginRequiredMessage = req.t ? req.t('auth.loginRequired') : 'Login required';
+        const unauthorizedMessage = req.t ? req.t('auth.unauthorized') : 'Unauthorized';
         if (!req.session || !req.session.account) {
             if (req.path.startsWith('/api/')) {
-                return res.status(401).json({ success: false, message: 'Login required' });
+                return res.status(401).json({ success: false, message: loginRequiredMessage });
             }
             return res.redirect('/login');
         }
         if (req.session.account.role !== role) {
             if (req.path.startsWith('/api/')) {
-                return res.status(403).json({ success: false, message: 'Unauthorized' });
+                return res.status(403).json({ success: false, message: unauthorizedMessage });
             }
             return res.status(403).render('status', {
                 statusCode: 403,
                 title: 'Unauthorized',
-                message: 'You are not allowed to access this page.',
+                message: unauthorizedMessage,
                 backUrl: '/dashboard',
                 backLabel: 'Back',
-                appName: 'Security Gate Analytics'
+                appName: req.t ? req.t('app.name') : 'Security Gate Analytics'
             });
         }
         return next();

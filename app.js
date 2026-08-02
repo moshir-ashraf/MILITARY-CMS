@@ -16,7 +16,6 @@ async function start() {
     app.set('views', path.join(__dirname, 'views'));
 
     app.use('/public', express.static(path.join(__dirname, 'public')));
-    app.use('/assets', express.static(path.join(__dirname, 'assets')));
     app.use('/assets', express.static(path.join(__dirname, 'assests')));
     app.use(express.urlencoded({ extended: true }));
     app.use(express.json({ limit: '2mb' }));
@@ -46,7 +45,7 @@ async function start() {
             message: 'The requested page was not found.',
             backUrl: req.session && req.session.account ? '/dashboard' : '/login',
             backLabel: 'Back',
-            appName: 'Security Gate Analytics'
+            appName: req.t('app.name')
         });
     });
 
@@ -61,7 +60,7 @@ async function start() {
             message: 'Unexpected server error.',
             backUrl: req.session && req.session.account ? '/dashboard' : '/login',
             backLabel: 'Back',
-            appName: 'Security Gate Analytics'
+            appName: req.t('app.name')
         });
     });
 

@@ -1,4 +1,23 @@
 (function () {
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    function changeLocale(nextLocale) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', nextLocale);
+        window.location.href = url.toString();
+    }
+
+    window.AppUi = { toggleTheme, changeLocale };
+    applyTheme(localStorage.getItem('theme') || 'dark');
+
     async function request(url, options) {
         const response = await fetch(url, {
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -83,7 +102,14 @@
                 method: 'POST',
                 body: JSON.stringify({
                     name: form.name.value.trim(),
-                    direction: form.direction.value
+                    direction: form.direction.value,
+                    cameraIds: form.cameraIds.value.split(',').map((value) => value.trim()).filter(Boolean),
+                    crossingLine: {
+                        x1: Number(form.lineX1.value || 0.2),
+                        y1: Number(form.lineY1.value || 0.5),
+                        x2: Number(form.lineX2.value || 0.8),
+                        y2: Number(form.lineY2.value || 0.5)
+                    }
                 })
             });
             form.reset();
@@ -170,6 +196,11 @@
                     datasetLimit: Number(settingsForm.datasetLimit.value)
                 })
             });
+
+            request('/api/system').then((data) => {
+                settingsForm.datasetCollectionEnabled.checked = data.system.datasetCollectionEnabled === true;
+                settingsForm.datasetLimit.value = String(data.system.datasetLimit || 1500);
+            }).catch(console.error);
         });
 
         rows.addEventListener('click', async (event) => {
@@ -182,5 +213,14 @@
         });
 
         load().catch(console.error);
+    });
+
+    on('dashboard', () => {
+        const refresh = async () => {
+            await request('/api/dashboard/stats');
+        };
+        setInterval(() => {
+            refresh().catch(console.error);
+        }, 10000);
     });
 })();

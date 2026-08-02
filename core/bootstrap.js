@@ -10,6 +10,8 @@ const VisionServiceClient = require('../services/visionServiceClient');
 const AlertManager = require('../services/alertManager');
 const AnalyticsService = require('../services/analyticsService');
 const DatasetCollectionService = require('../services/datasetCollectionService');
+const StreamIngestionService = require('../services/streamIngestionService');
+const DetectionPipelineService = require('../services/detectionPipelineService');
 
 async function bootstrap({ rootPath }) {
     const eventBus = new EventBus();
@@ -71,6 +73,18 @@ async function bootstrap({ rootPath }) {
         config,
         datasetRootPath: path.join(rootPath, 'data', 'dataset')
     });
+    const streamIngestionService = new StreamIngestionService({
+        eventBus,
+        logger,
+        cameraManager,
+        config
+    });
+    const detectionPipelineService = new DetectionPipelineService({
+        eventBus,
+        logger,
+        visionServiceClient,
+        gateManager
+    });
 
     await componentManager.initialize();
     await cameraManager.initialize();
@@ -79,6 +93,8 @@ async function bootstrap({ rootPath }) {
     await alertManager.initialize();
     await analyticsService.initialize();
     await datasetCollectionService.initialize();
+    await streamIngestionService.initialize();
+    await detectionPipelineService.initialize();
 
     return {
         eventBus,
@@ -91,7 +107,9 @@ async function bootstrap({ rootPath }) {
         visionServiceClient,
         alertManager,
         analyticsService,
-        datasetCollectionService
+        datasetCollectionService,
+        streamIngestionService,
+        detectionPipelineService
     };
 }
 

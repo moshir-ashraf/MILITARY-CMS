@@ -7,6 +7,16 @@ class AnalyticsService {
 
     async initialize() {
         this.logger.info('Analytics service initialized');
+        this.eventBus.subscribe('vehicle.crossing.detected', (payload) => {
+            this.recordVehicleCrossing(payload).catch((error) => {
+                this.logger.error('Vehicle crossing persistence failed', { error: error.message });
+            });
+        });
+        this.eventBus.subscribe('person.crossing.detected', (payload) => {
+            this.recordPersonCrossing(payload).catch((error) => {
+                this.logger.error('Person crossing persistence failed', { error: error.message });
+            });
+        });
     }
 
     async recordVehicleCrossing(payload) {
@@ -95,6 +105,7 @@ class AnalyticsService {
     async getDashboardStats() {
         const vehiclesInside = await this.storage.list('vehicleInsideModel');
         const vehicleEvents = await this.storage.list('vehicleEventModel');
+        const personEvents = await this.storage.list('personEventModel');
         const today = new Date();
         const dayKey = `${today.getUTCFullYear()}-${today.getUTCMonth()}-${today.getUTCDate()}`;
         const isToday = (value) => {
@@ -103,11 +114,28 @@ class AnalyticsService {
         };
         const entriesToday = vehicleEvents.filter((entry) => entry.direction === 'entry' && isToday(entry.timestamp)).length;
         const exitsToday = vehicleEvents.filter((entry) => entry.direction === 'exit' && isToday(entry.timestamp)).length;
+        const peopleToday = personEvents.filter((entry) => isToday(entry.timestamp)).length;
+        const recentActivity = [...vehicleEvents, ...personEvents]
+            .sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0))
+            .slice(0, 15);
         return {
             vehiclesInside: vehiclesInside.length,
             vehicleEntriesToday: entriesToday,
-            vehicleExitsToday: exitsToday
+            vehicleExitsToday: exitsToday,
+            peopleEventsToday: peopleToday,
+            recentActivity
         };
+    }
+
+    async listVehicleRegistry() {
+        return this.storage.list('vehicleRegistryModel');
+    }
+
+    async listVehicleVisits(limit = 100) {
+        const rows = await this.storage.list('vehicleVisitModel');
+        return rows
+            .sort((a, b) => new Date(b.exitedAt || 0) - new Date(a.exitedAt || 0))
+            .slice(0, limit);
     }
 }
 

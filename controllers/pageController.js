@@ -10,7 +10,7 @@ function showLogin(req, res) {
     }
     return res.render('login', {
         errorMessage: null,
-        appName: 'Security Gate Analytics'
+        appName: req.t('app.name')
     });
 }
 
@@ -21,7 +21,7 @@ async function login(req, res) {
             errorMessage: result.status === 'AWAITING_APPROVAL'
                 ? 'Account awaiting approval.'
                 : 'Invalid credentials.',
-            appName: 'Security Gate Analytics'
+            appName: req.t('app.name')
         });
     }
     req.session.account = result.account;
@@ -40,41 +40,46 @@ async function dashboard(req, res) {
     const cameras = container.cameraManager.list();
     const alerts = await container.alertManager.listRecent(10);
     const components = container.componentManager.list();
+    const registry = await container.analyticsService.listVehicleRegistry();
+    const visits = await container.analyticsService.listVehicleVisits(20);
     return res.render('dashboard', {
         account: req.session.account,
         stats,
         camerasOnline: cameras.filter((camera) => camera.health === 'Online').length,
         recentAlerts: alerts,
+        recentActivity: stats.recentActivity || [],
+        vehicleRegistry: registry,
+        recentVisits: visits,
         components,
-        appName: 'Security Gate Analytics'
+        appName: req.t('app.name')
     });
 }
 
 function camerasPage(req, res) {
     return res.render('cameras', {
         account: req.session.account,
-        appName: 'Security Gate Analytics'
+        appName: req.t('app.name')
     });
 }
 
 function gatesPage(req, res) {
     return res.render('gates', {
         account: req.session.account,
-        appName: 'Security Gate Analytics'
+        appName: req.t('app.name')
     });
 }
 
 function componentsPage(req, res) {
     return res.render('components', {
         account: req.session.account,
-        appName: 'Security Gate Analytics'
+        appName: req.t('app.name')
     });
 }
 
 function datasetPage(req, res) {
     return res.render('dataset', {
         account: req.session.account,
-        appName: 'Security Gate Analytics'
+        appName: req.t('app.name')
     });
 }
 

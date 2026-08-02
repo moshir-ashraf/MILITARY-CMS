@@ -17,9 +17,17 @@ async function getDashboardStats(req, res) {
         vehiclesInside: stats.vehiclesInside,
         vehicleEntriesToday: stats.vehicleEntriesToday,
         vehicleExitsToday: stats.vehicleExitsToday,
+        peopleEventsToday: stats.peopleEventsToday,
+        recentActivity: stats.recentActivity || [],
         recentAlerts: alerts,
-        components: c.componentManager.list()
+        components: c.componentManager.list(),
+        streamWorkers: c.streamIngestionService.getStatus()
     });
+}
+
+function getSystemConfig(req, res) {
+    const c = getContainer(req);
+    return safeJson(res, { success: true, system: c.config.getSystem() });
 }
 
 function listCameras(req, res) {
@@ -145,17 +153,31 @@ async function createVehicleRegistry(req, res) {
     return safeJson(res, { success: true, item }, 201);
 }
 
+async function listVehicleRegistry(req, res) {
+    const c = getContainer(req);
+    const items = await c.analyticsService.listVehicleRegistry();
+    return safeJson(res, { success: true, items });
+}
+
+async function listVehicleVisits(req, res) {
+    const c = getContainer(req);
+    const limit = Math.max(1, Math.min(500, Number(req.query.limit || 100)));
+    const items = await c.analyticsService.listVehicleVisits(limit);
+    return safeJson(res, { success: true, items });
+}
+
 async function simulateVehicleCrossing(req, res) {
     const c = getContainer(req);
     const gateId = String((req.body || {}).gateId || '').trim();
     if (!gateId) {
         return safeJson(res, { success: false, message: 'gateId is required' }, 400);
     }
-    const result = await c.analyticsService.recordVehicleCrossing(req.body || {});
-    if (result.error === 'IGNORED_PARKED_VEHICLE') {
+    const payload = req.body || {};
+    if (payload.isParked === true) {
         return safeJson(res, { success: true, ignored: true });
     }
-    return safeJson(res, { success: true, event: result.event }, 201);
+    c.eventBus.publish('vehicle.crossing.detected', payload);
+    return safeJson(res, { success: true, queued: true }, 202);
 }
 
 async function simulatePersonCrossing(req, res) {
@@ -164,12 +186,13 @@ async function simulatePersonCrossing(req, res) {
     if (!gateId) {
         return safeJson(res, { success: false, message: 'gateId is required' }, 400);
     }
-    const result = await c.analyticsService.recordPersonCrossing(req.body || {});
-    return safeJson(res, { success: true, event: result.event }, 201);
+    c.eventBus.publish('person.crossing.detected', req.body || {});
+    return safeJson(res, { success: true, queued: true }, 202);
 }
 
 module.exports = {
     getDashboardStats,
+    getSystemConfig,
     listCameras,
     createCamera,
     updateCamera,
@@ -187,6 +210,8 @@ module.exports = {
     deleteDataset,
     updateDatasetSettings,
     createVehicleRegistry,
+    listVehicleRegistry,
+    listVehicleVisits,
     simulateVehicleCrossing,
     simulatePersonCrossing
 };

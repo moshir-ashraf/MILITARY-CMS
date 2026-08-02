@@ -1,27 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= locale %>" dir="<%= dir %>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - <%= appName %></title>
+    <title><%= t('login.title') %> - <%= appName %></title>
+    <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
     <link rel="stylesheet" href="/public/css/admin-shell.css">
 </head>
-<body>
+<body data-page="auth">
 <main class="auth-wrap">
     <section class="card">
-        <h1><%= appName %></h1>
-        <p>Administration Login</p>
+        <div class="topbar-actions auth-actions">
+            <select onchange="AppUi.changeLocale(this.value)" title="<%= t('common.language') %>">
+                <% supportedLocales.forEach((code) => { %>
+                    <option value="<%= code %>" <%= locale === code ? 'selected' : '' %>><%= code.toUpperCase() %></option>
+                <% }) %>
+            </select>
+            <button type="button" onclick="AppUi.toggleTheme()" title="<%= t('common.themeToggle') %>">◐</button>
+        </div>
+        <div class="brand">
+            <img src="/assets/logo.png" alt="logo">
+            <h1><%= appName %></h1>
+        </div>
+        <p><%= t('login.title') %></p>
         <% if (errorMessage) { %>
             <p class="error"><%= errorMessage %></p>
         <% } %>
         <form method="post" action="/login" class="stack">
-            <label for="username">Username</label>
+            <label for="username"><%= t('login.username') %></label>
             <input id="username" name="username" required>
-            <label for="password">Password</label>
+            <label for="password"><%= t('login.password') %></label>
             <input id="password" type="password" name="password" required>
-            <button type="submit">Sign in</button>
+            <button type="submit"><%= t('login.submit') %></button>
         </form>
     </section>
 </main>
+<script src="/public/js/admin-shell.js"></script>
 </body>
 </html>

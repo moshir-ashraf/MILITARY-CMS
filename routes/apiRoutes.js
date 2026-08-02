@@ -7,6 +7,7 @@ function createApiRoutes() {
     router.use(requireAuth);
 
     router.get('/dashboard/stats', apiController.getDashboardStats);
+    router.get('/system', apiController.getSystemConfig);
     router.get('/alerts', apiController.listAlerts);
 
     router.get('/cameras', apiController.listCameras);
@@ -29,6 +30,8 @@ function createApiRoutes() {
     router.post('/dataset/settings', apiController.updateDatasetSettings);
 
     router.post('/vehicle-registry', apiController.createVehicleRegistry);
+    router.get('/vehicle-registry', apiController.listVehicleRegistry);
+    router.get('/vehicle-visits', apiController.listVehicleVisits);
     router.post('/simulate/vehicle-crossing', apiController.simulateVehicleCrossing);
     router.post('/simulate/person-crossing', apiController.simulatePersonCrossing);
     return router;

@@ -1,12 +1,32 @@
+:root {
+    --bg: #0f172a;
+    --surface: #111827;
+    --surface-border: #1f2937;
+    --text: #e5e7eb;
+    --accent: #7dd3fc;
+    --input: #0b1220;
+    --input-border: #334155;
+}
+
+:root[data-theme="light"] {
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --surface-border: #d1d5db;
+    --text: #111827;
+    --accent: #0369a1;
+    --input: #ffffff;
+    --input-border: #9ca3af;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: #e5e7eb;
+    background: var(--bg);
+    color: var(--text);
 }
 
 a {
-    color: #7dd3fc;
+    color: var(--accent);
     text-decoration: none;
 }
 
@@ -15,13 +35,25 @@ a {
     align-items: center;
     justify-content: space-between;
     padding: 12px 18px;
-    background: #111827;
-    border-bottom: 1px solid #1f2937;
+    background: var(--surface);
+    border-bottom: 1px solid var(--surface-border);
 }
 
 .topbar nav {
     display: flex;
     gap: 14px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
 }
 
 .page {
@@ -37,8 +69,8 @@ a {
 }
 
 .card {
-    background: #111827;
-    border: 1px solid #1f2937;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
     border-radius: 8px;
     padding: 14px;
 }
@@ -49,7 +81,7 @@ table {
 }
 
 td, th {
-    border-bottom: 1px solid #1f2937;
+    border-bottom: 1px solid var(--surface-border);
     padding: 8px;
     text-align: left;
 }
@@ -57,9 +89,9 @@ td, th {
 input, select, button {
     padding: 8px;
     border-radius: 6px;
-    border: 1px solid #334155;
-    background: #0b1220;
-    color: #e5e7eb;
+    border: 1px solid var(--input-border);
+    background: var(--input);
+    color: var(--text);
 }
 
 button {
@@ -80,4 +112,19 @@ button {
 
 .error {
     color: #fca5a5;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar-actions form {
+    margin: 0;
+}
+
+.auth-actions {
+    justify-content: flex-end;
+    margin-bottom: 10px;
 }

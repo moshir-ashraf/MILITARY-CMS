@@ -1,19 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= locale %>" dir="<%= dir %>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %> - <%= appName %></title>
+    <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
     <link rel="stylesheet" href="/public/css/admin-shell.css">
 </head>
-<body>
+<body data-page="status">
 <main class="auth-wrap">
     <section class="card">
+        <div class="topbar-actions auth-actions">
+            <select onchange="AppUi.changeLocale(this.value)" title="<%= t('common.language') %>">
+                <% supportedLocales.forEach((code) => { %>
+                    <option value="<%= code %>" <%= locale === code ? 'selected' : '' %>><%= code.toUpperCase() %></option>
+                <% }) %>
+            </select>
+            <button type="button" onclick="AppUi.toggleTheme()" title="<%= t('common.themeToggle') %>">◐</button>
+        </div>
         <h1><%= title %></h1>
         <p><%= message %></p>
         <p>Status <%= statusCode %></p>
         <a href="<%= backUrl %>"><%= backLabel %></a>
     </section>
 </main>
+<script src="/public/js/admin-shell.js"></script>
 </body>
 </html>

@@ -1,33 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= locale %>" dir="<%= dir %>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dataset - <%= appName %></title>
+    <title><%= t('common.dataset') %> - <%= appName %></title>
+    <link rel="icon" type="image/x-icon" href="/assets/icon.ico">
     <link rel="stylesheet" href="/public/css/admin-shell.css">
 </head>
 <body data-page="dataset">
 <header class="topbar">
-    <h1><%= appName %></h1>
+    <div class="brand"><img src="/assets/logo.png" alt="logo"><h1><%= appName %></h1></div>
     <nav>
-        <a href="/dashboard">Dashboard</a>
-        <a href="/cameras">Cameras</a>
-        <a href="/gates">Gates</a>
-        <a href="/components">Components</a>
-        <a href="/dataset">Dataset</a>
+        <a href="/dashboard"><%= t('common.dashboard') %></a>
+        <a href="/cameras"><%= t('common.cameras') %></a>
+        <a href="/gates"><%= t('common.gates') %></a>
+        <a href="/components"><%= t('common.components') %></a>
+        <a href="/dataset"><%= t('common.dataset') %></a>
     </nav>
+    <div class="topbar-actions">
+        <select onchange="AppUi.changeLocale(this.value)" title="<%= t('common.language') %>">
+            <% supportedLocales.forEach((code) => { %>
+                <option value="<%= code %>" <%= locale === code ? 'selected' : '' %>><%= code.toUpperCase() %></option>
+            <% }) %>
+        </select>
+        <button type="button" onclick="AppUi.toggleTheme()" title="<%= t('common.themeToggle') %>">◐</button>
+        <form method="post" action="/logout"><button type="submit"><%= t('common.logout') %></button></form>
+    </div>
 </header>
 <main class="page">
     <section class="card">
-        <h2>Dataset Collection Settings</h2>
+        <h2><%= t('dataset.settingsTitle') %></h2>
         <form id="dataset-settings-form" class="stack">
-            <label><input type="checkbox" name="datasetCollectionEnabled"> Enabled</label>
+            <label><input type="checkbox" name="datasetCollectionEnabled"> <%= t('common.enabled') %></label>
             <input name="datasetLimit" type="number" min="1" value="1500">
-            <button type="submit">Save</button>
+            <button type="submit"><%= t('common.save') %></button>
         </form>
     </section>
     <section class="card">
-        <h2>Collected Images</h2>
+        <h2><%= t('dataset.imagesTitle') %></h2>
         <table>
             <thead><tr><th>File</th><th>Track</th><th>Timestamp</th><th>Label</th><th>Action</th></tr></thead>
             <tbody id="dataset-rows"></tbody>

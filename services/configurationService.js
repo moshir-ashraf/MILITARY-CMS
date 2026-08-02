@@ -6,6 +6,7 @@ const DEFAULT_CONFIG = {
         datasetCollectionEnabled: false,
         datasetLimit: 1500,
         cameraHealthIntervalMs: 15000,
+        streamFrameIntervalMs: 1200,
         installedModels: [],
         visionService: {
             endpoint: '',

@@ -25,3 +25,23 @@
 {"timestamp":"2026-08-02T10:57:35.397Z","level":"INFO","message":"Alert manager initialized","details":null}
 {"timestamp":"2026-08-02T10:57:35.398Z","level":"INFO","message":"Analytics service initialized","details":null}
 {"timestamp":"2026-08-02T10:57:35.399Z","level":"INFO","message":"Dataset collection service initialized","details":null}
+{"timestamp":"2026-08-02T11:04:37.533Z","level":"INFO","message":"Component loaded","details":{"componentId":"license-plate-recognition","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:04:37.548Z","level":"INFO","message":"Component loaded","details":{"componentId":"troop-civilian-classification","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:04:37.562Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:04:37.578Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-tracking","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:04:37.585Z","level":"INFO","message":"Gate manager initialized","details":null}
+{"timestamp":"2026-08-02T11:04:37.589Z","level":"WARN","message":"Vision service client initialized in degraded mode","details":null}
+{"timestamp":"2026-08-02T11:04:37.593Z","level":"INFO","message":"Alert manager initialized","details":null}
+{"timestamp":"2026-08-02T11:04:37.595Z","level":"INFO","message":"Analytics service initialized","details":null}
+{"timestamp":"2026-08-02T11:04:37.599Z","level":"INFO","message":"Dataset collection service initialized","details":null}
+{"timestamp":"2026-08-02T11:11:00.861Z","level":"INFO","message":"Component loaded","details":{"componentId":"license-plate-recognition","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:11:00.877Z","level":"INFO","message":"Component loaded","details":{"componentId":"people-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:11:00.884Z","level":"INFO","message":"Component loaded","details":{"componentId":"troop-civilian-classification","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:11:00.893Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-detection","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:11:00.904Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-reid","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:11:00.913Z","level":"INFO","message":"Component loaded","details":{"componentId":"vehicle-tracking","health":"Model Not Installed"}}
+{"timestamp":"2026-08-02T11:11:00.914Z","level":"INFO","message":"Gate manager initialized","details":null}
+{"timestamp":"2026-08-02T11:11:00.915Z","level":"INFO","message":"Vision service client initialized","details":null}
+{"timestamp":"2026-08-02T11:11:00.916Z","level":"INFO","message":"Alert manager initialized","details":null}
+{"timestamp":"2026-08-02T11:11:00.916Z","level":"INFO","message":"Analytics service initialized","details":null}
+{"timestamp":"2026-08-02T11:11:00.918Z","level":"INFO","message":"Dataset collection service initialized","details":null}

@@ -1,3 +1,5 @@
+const mapObject = require('../utils/Mapper');
+
 class GateManager {
     constructor({ eventBus, logger, config }) {
         this.eventBus = eventBus;
@@ -27,6 +29,7 @@ class GateManager {
                 : {},
             cameraIds: Array.isArray(payload.cameraIds) ? payload.cameraIds : []
         };
+        mapObject(record, payload, record);
         gates.push(record);
         await this.config.setGates(gates);
         this.eventBus.publish('gate.created', { gate: record });
@@ -43,6 +46,7 @@ class GateManager {
             ...gates[index],
             ...patch
         };
+        mapObject(gates[index], patch, gates[index]);
         await this.config.setGates(gates);
         this.eventBus.publish('gate.updated', { gate: gates[index] });
         return gates[index];
@@ -62,6 +66,10 @@ class GateManager {
 
     findById(id) {
         return this.config.getGates().find((gate) => gate.id === id) || null;
+    }
+
+    findByCameraId(cameraId) {
+        return this.config.getGates().find((gate) => Array.isArray(gate.cameraIds) && gate.cameraIds.includes(cameraId)) || null;
     }
 }
 

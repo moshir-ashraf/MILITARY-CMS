@@ -8,6 +8,7 @@ class AlertManager {
     async initialize() {
         const events = [
             'camera.offline',
+            'camera.stream.stopped',
             'vision.unavailable',
             'component.failed',
             'component.unhealthy'
